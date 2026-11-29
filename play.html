@@ -261,6 +261,16 @@ button{font:inherit; cursor:pointer}
   .game .table::before{inset:0}
   .game .fcard{width:63px; height:88px; border-width:1px}
   .game .fcard .card{transform:scale(0.1)}
+  /* Opponent seats: field cards sit in their own column, top level with the name row */
+  .game .oppseat{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; grid-template-areas:"who who fm" "pool stats fm"; column-gap:10px; align-items:start}
+  .game .oppseat .seatmain{display:contents}
+  .game .oppseat > .who{grid-area:who}
+  .game .oppseat .poolvis{grid-area:pool}
+  .game .oppseat .whostats{grid-area:stats; margin-left:0; flex-direction:column; align-items:flex-start; align-self:center; gap:6px}
+  .game .oppseat .fminis{grid-area:fm; flex-wrap:nowrap; align-self:stretch; align-items:flex-start}
+  .game .oppseat .fminis > .note{align-self:center}
+  .game .oppseat .fcard{width:80px; height:112px}
+  .game .oppseat .fcard .card{transform:scale(0.127)}
   .game .who{flex-wrap:nowrap}
   .game .who > span:not(.tag):not(.whostats){overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
   .game .who{font-size:15px}
@@ -285,6 +295,8 @@ button{font:inherit; cursor:pointer}
   .game .seatbox.mine .poolvis{width:200px; max-width:200px}
   .game .fcard{width:76px; height:106px}
   .game .fcard .card{transform:scale(0.1206)}
+  .game .oppseat .fcard{width:96px; height:134px}
+  .game .oppseat .fcard .card{transform:scale(0.1524)}
   .g-hand .hc{width:151px; height:211px}
   .g-hand .hc .card{transform:scale(0.24)}
   .game .lastcard{width:139px; height:194px}
@@ -298,6 +310,8 @@ button{font:inherit; cursor:pointer}
   .game .poolvis{width:230px; max-width:230px}
   .game .fcard{width:90px; height:126px}
   .game .fcard .card{transform:scale(0.1429)}
+  .game .oppseat .fcard{width:112px; height:156px}
+  .game .oppseat .fcard .card{transform:scale(0.1778)}
   .g-hand .hc{width:176px; height:246px}
   .g-hand .hc .card{transform:scale(0.28)}
 }
@@ -2482,9 +2496,9 @@ function renderTable(st) {
     ? st.players[u].field.map(f => `<button class="fcard ${OPP_FIELD.includes(f.slug) ? 'bad' : ''}" data-view="${esc(f.slug)}" data-mini="${esc(f.slug)}" aria-label="${esc(NAME(f.slug))}${f.by && f.by !== u ? ', placed by ' + esc(nm(f.by)) : ''}" title="${esc(NAME(f.slug))}"></button>`).join('')
     : '<span class="note">No field cards</span>';
   const backs = n => `<span class="backs" title="${n} card${n === 1 ? '' : 's'} in hand" aria-label="${n} card${n === 1 ? '' : 's'} in hand">${Array.from({ length: Math.min(n, 7) }, (_, i) => `<span class="cb" style="--i:${i}"></span>`).join('')}<b>${n}</b></span>`;
-  const seat = (u, area) => { const p = st.players[u]; return `<div class="seatbox ${u === cur && !over ? 'turn' : ''}" style="grid-area:${area}">
-    <div class="who">${personHTML(u)}${u === cur && !over ? '<span class="tag">Turn</span>' : ''}<span class="whostats"><span class="stat" title="Coins">${COIN_ICON}${p.coins}</span>${backs(p.hand.length)}</span></div>
-    <div class="seatmain">${poolHTML(st, u)}<div class="fminis">${fieldMinis(u)}</div></div></div>`; };
+  const seat = (u, area) => { const p = st.players[u]; return `<div class="seatbox oppseat ${u === cur && !over ? 'turn' : ''}" style="grid-area:${area}">
+    <div class="who">${personHTML(u)}${u === cur && !over ? '<span class="tag">Turn</span>' : ''}</div>
+    <div class="seatmain">${poolHTML(st, u)}<span class="whostats"><span class="stat" title="Coins">${COIN_ICON}${p.coins}</span>${backs(p.hand.length)}</span><div class="fminis">${fieldMinis(u)}</div></div></div>`; };
   // Seats run clockwise from your left.
   const AREAS = { 1: ['top'], 2: ['tl', 'tr'], 3: ['left', 'top', 'right'], 4: ['left', 'tl', 'tr', 'right'], 5: ['left', 'tl', 'top', 'tr', 'right'] };
   const order = st.seats.slice(st.seats.indexOf(myId) + 1).concat(st.seats.slice(0, Math.max(0, st.seats.indexOf(myId))));
