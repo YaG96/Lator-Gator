@@ -363,6 +363,9 @@ button{font:inherit; cursor:pointer}
 .log{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; max-height:264px; overflow-y:auto; font-size:14px; min-width:0}
 .log li{padding:3px 8px; border-radius:8px; background:rgba(0,0,0,0.18); overflow-wrap:anywhere}
 .log li.new{background:rgba(242,199,68,0.18)}
+.log .lg-dis{color:#FF9A3C; font-weight:800}
+.log .lg-coin{color:var(--gold); font-weight:700}
+.log .lg-gator{color:#7FD87A; font-weight:700}
 .me{display:flex; flex-direction:column; gap:12px}
 .mehead{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center}
 .actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
@@ -2394,7 +2397,14 @@ async function resolveNames(ids) {
 }
 const nm = u => (u === myId ? 'You' : (names[u] || 'Player'));
 function personHTML(u) { return `<img class="avatar" alt="" src="${esc(avatars[u] || avatarData(names[u] || 'P'))}"><span>${esc(nm(u))}</span>`; }
-function logText(text) { return esc(text).replace(/@([^@]+)@/g, (_, u) => esc((names[u] || 'Player') + (u === myId ? ' (you)' : ''))); }
+// Game log colors: disaster cards orange and bold, "coin(s)" gold, "gator(s)" green. Player names are filled in after, so they are never colored.
+const RX_ESC = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const DIS_RX = new RegExp('(' + ['DISASTER', ...CARDS.filter(c => c.category === 'disaster').map(c => esc(c.name)).sort((a, b) => b.length - a.length)].map(RX_ESC).join('|') + ')', 'g');
+function paintLog(s) {
+  return s.split(DIS_RX).map((part, i) => i % 2 ? `<b class="lg-dis">${part}</b>`
+    : part.replace(/\b(coins?|gators?)\b/g, w => `<span class="${w[0] === 'c' ? 'lg-coin' : 'lg-gator'}">${w}</span>`)).join('');
+}
+function logText(text) { return esc(text).split(/(@[^@]+@)/).map(p => /^@[^@]+@$/.test(p) ? esc((names[p.slice(1, -1)] || 'Player') + (p.slice(1, -1) === myId ? ' (you)' : '')) : paintLog(p)).join(''); }
 function view() { return L || S; }
 
 // A player's pool with one gator head per gator (up to 12 shown, the rest as "+N").
