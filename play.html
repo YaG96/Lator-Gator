@@ -419,6 +419,26 @@ button{font:inherit; cursor:pointer}
 .banner .msg{font-family:var(--display); font-weight:600; font-size:17px}
 .toast{position:fixed; top:calc(12px + env(safe-area-inset-top, 0px)); left:50%; transform:translateX(-50%); z-index:40; background:var(--cream); color:#14401F; padding:9px 16px; border-radius:12px; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,0.4)}
 .winner{font-family:var(--display); font-size:28px; font-weight:700; color:var(--gold)}
+/* Victory screen */
+.sheet.vsheet{max-width:480px; border:2px solid var(--gold); background:radial-gradient(ellipse at 50% 0%, #2C7A4E, #173A27 70%); box-shadow:0 0 0 6px rgba(242,199,68,0.15), 0 24px 60px rgba(0,0,0,0.6)}
+.victory{display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px}
+.vtrophy svg{display:block; width:200px; height:117px; animation:vbob 1.6s ease-in-out infinite; filter:drop-shadow(0 10px 10px rgba(0,0,0,0.35))}
+@keyframes vbob{0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)}}
+.vkicker{font-family:var(--display); font-weight:600; letter-spacing:4px; text-transform:uppercase; color:var(--muted); font-size:14px}
+.sheet h2.vtitle{font-size:44px; line-height:1; color:var(--gold); text-shadow:0 3px 0 rgba(0,0,0,0.3)}
+.vstand{list-style:none; padding:0; margin:6px 0; width:100%; display:flex; flex-direction:column; gap:6px}
+.vstand li{display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:12px; background:rgba(0,0,0,0.22); border:1px solid transparent; font-family:var(--display); font-weight:600; text-align:left; min-width:0}
+.vstand li > span:not(.tag):not(.vplace):not(.vleft){overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.vstand li.win{background:rgba(242,199,68,0.16); border-color:var(--gold)}
+.vstand .vplace{width:18px; flex:none; color:var(--muted)}
+.vstand .vleft{margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:4px; font-variant-numeric:tabular-nums}
+.victory .actions{justify-content:center}
+.victory .vlobby{margin:0; color:var(--gold)}
+.lastgame{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 12px; border-radius:12px; background:rgba(242,199,68,0.12); border:1px solid rgba(242,199,68,0.5); font-family:var(--display)}
+.lastgame b{color:var(--gold)}
+.lastgame .btn{padding:4px 12px; font-size:14px}
+.confetti{position:fixed; inset:0; width:100%; height:100%; z-index:60; pointer-events:none}
+@media (prefers-reduced-motion: reduce){ .vtrophy svg{animation:none} }
 @media (max-width: 720px){
   .mid{grid-template-columns:1fr}
   .hc{width:139px; height:194px} .hc .card{transform:scale(0.22)}
@@ -1017,7 +1037,7 @@ button{font:inherit; cursor:pointer}
 <div class="hdr"><div class="badge panel-shadow"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDIwIDIxNiAyODQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQXNzaXN0Ij4KICA8IS0tIEFzc2lzdCBpY29uOiBzdXBwbHkgY3JhdGUgZHJvcHBpbmcgYnkgcGFyYWNodXRlLCBtYXJrZWQgIkEiLCBhbGwgY2VudGVyZWQgb24geCA9IDE2OC4gUmVjb2xvciB2aWEgdGhlIHN0eWxlIGJsb2NrLiAtLT4KICA8c3R5bGU+CiAgICAuaW5re2ZpbGw6dmFyKC0taWNvbi1pbmssIzE0NDAxRik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC51bmRlcntmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC5wYXBlcntmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENil9CiAgICAubGluZXtmaWxsOm5vbmU7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICA8L3N0eWxlPgogIDxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBjbGFzcz0iaW5rIiBkPSJNNzQgMTA2IEM3OCA2MiAxMTggMzAgMTY4IDMwIEMyMTggMzAgMjU4IDYyIDI2MiAxMDYgUTIxNCA5NCAxNjggMTAwIFExMjIgOTQgNzQgMTA2IFoiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHBhdGggY2xhc3M9InVuZGVyIiBkPSJNNzQgMTA2IFExMjIgOTQgMTY4IDEwMCBRMjE0IDk0IDI2MiAxMDYgUTIxNiAxMTQgMTY4IDExMCBRMTIwIDExNCA3NCAxMDYgWiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICA8cGF0aCBjbGFzcz0ibGluZSIgZD0iTTc4IDEwOCBMMTM0IDE4OCBNMTY4IDExMCBMMTY4IDE4OCBNMjU4IDEwOCBMMjAyIDE4OCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cmVjdCBjbGFzcz0iaW5rIiB4PSIxMDgiIHk9IjE4NiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMDgiIHJ4PSI0IiBzdHJva2Utd2lkdGg9IjAiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9InBhcGVyIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNTIgMjYwIFYyMzggUTE1MiAyMjAgMTY4IDIyMCBRMTg0IDIyMCAxODQgMjM4IFYyNjAgSDE3NSBWMjQ5IEgxNjEgVjI2MCBaIE0xNjEgMjQxIEgxNzUgVjIzOCBRMTc1IDIyOSAxNjggMjI5IFExNjEgMjI5IDE2MSAyMzggWiIvPgogIDxyZWN0IGNsYXNzPSJwYXBlciIgeD0iMTQ2IiB5PSIyNjUiIHdpZHRoPSI0NCIgaGVpZ2h0PSI1IiByeD0iMSIvPgo8L3N2Zz4K" alt="" style="width: 44px; height: 44px">
 <div style="font-size: 11px; letter-spacing: 1px; font-weight: 700">ASSIST</div></div><div class="name">Field Transfer</div></div>
 </div>
-<div class="box panel-shadow"><div class="fit"><div class="fx">Move 1 field card from your field to someone else's.</div><div class="bar"></div><div class="flavor">“Special delivery!”</div></div></div>
+<div class="box panel-shadow"><div class="fit"><div class="fx">Move 1 field card from any player's field to any other player.</div><div class="bar"></div><div class="flavor">“Special delivery!”</div></div></div>
 <div class="foot"><span>Lator Gator</span><span>x2</span></div>
 </div>
 </div>
@@ -1223,7 +1243,7 @@ button{font:inherit; cursor:pointer}
 <div class="hdr"><div class="badge panel-shadow"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwIDI2IDIwMCAyMDYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUGx1cy9NaW51cyI+CiAgPCEtLSBQbHVzL01pbnVzIGljb246IGJsdWUgcGx1cyB3aXRoIGEgYmxhY2sgbWludXMgYmFyIGxhaWQgb3ZlciBpdC4gUmVjb2xvciB2aWEgdGhlIHN0eWxlIGJsb2NrLiAtLT4KICA8c3R5bGU+CiAgICAucGx1c3tmaWxsOnZhcigtLWljb24tcGx1cywjMDBBMkU4KX0KICAgIC5taW51c3tmaWxsOnZhcigtLWljb24tbWludXMsIzAwMDAwMCl9CiAgPC9zdHlsZT4KICA8cmVjdCBjbGFzcz0icGx1cyIgeD0iMTA4IiB5PSIzNiIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjE4NiIvPgogIDxyZWN0IGNsYXNzPSJwbHVzIiB4PSI0MCIgeT0iMTA3IiB3aWR0aD0iMTgxIiBoZWlnaHQ9IjQ0Ii8+CiAgPHJlY3QgY2xhc3M9Im1pbnVzIiB4PSI0OSIgeT0iMTE1IiB3aWR0aD0iMTYzIiBoZWlnaHQ9IjI4Ii8+Cjwvc3ZnPgo=" alt="" style="width: 44px; height: 44px">
 <div style="font-size: 10px; letter-spacing: 0; font-weight: 700">PLUS/MINUS</div></div><div class="name">All In</div></div>
 </div>
-<div class="box panel-shadow"><div class="fit"><div class="fx">Discard your whole hand to remove 1 gator from your pool.</div><div class="bar"></div><div class="flavor">“Go big or go home.”</div></div></div>
+<div class="box panel-shadow"><div class="fit"><div class="fx">Discard your whole hand to remove 1 gator from your pool.</div><div class="bar"></div><div class="rule">Can't be stopped: ignores Nope, Lockdown and all other restrictions.</div><div class="flavor">“Go big or go home.”</div></div></div>
 <div class="foot"><span>Lator Gator</span><span>x1</span></div>
 </div>
 </div>
@@ -1859,7 +1879,7 @@ button{font:inherit; cursor:pointer}
 </div>
 </div>
 <div id="overlay"></div>
-<script type="application/json" id="card-data">[{"slug":"draw-2","name":"Draw 2","category":"assist","count":6,"main":"Draw 2 cards."},{"slug":"graceful-charity","name":"Graceful Charity","category":"assist","count":3,"main":"Draw 3 cards."},{"slug":"trade-in","name":"Trade In","category":"assist","count":2,"main":"Shuffle up to 2 cards from your hand back into the deck."},{"slug":"gator-eyesight","name":"Gator Eyesight","category":"assist","count":3,"main":"Look at the top 3 cards of the deck."},{"slug":"search-deck","name":"Search Deck","category":"assist","count":2,"main":"Search the deck for another assist card."},{"slug":"search-plus-minus","name":"Search Plus/Minus","category":"assist","count":2,"main":"Search the deck for 1 plus/minus card and add it to your hand."},{"slug":"trash-can","name":"Trash Can","category":"assist","count":2,"main":"Search the discard pile and take an assist card."},{"slug":"salvage-field","name":"Salvage Field","category":"assist","count":2,"main":"Search the discard pile for 1 field card and add it to your hand."},{"slug":"treasure","name":"Treasure ★","category":"assist","count":1,"main":"Search the deck or discard pile for any 1 card and add it to your hand."},{"slug":"bandit","name":"Bandit","category":"assist","count":2,"main":"Take a random card from any player\u0027s hand."},{"slug":"help-pls","name":"Help Pls","category":"assist","count":3,"main":"Another player gives you a card of their choosing from their hand."},{"slug":"swap-hand","name":"Swap Hand","category":"assist","count":2,"main":"Swap hands with another player."},{"slug":"stimulus-check","name":"Stimulus Check","category":"assist","count":2,"main":"Get 2 coins."},{"slug":"gold-bandit","name":"Gold Bandit","category":"assist","count":2,"main":"Steal 2 coins from any player."},{"slug":"coupon","name":"Coupon","category":"assist","count":3,"main":"Gator removal service costs 3 coins."},{"slug":"denied","name":"Denied","category":"assist","count":3,"main":"Deny a player\u0027s gator removal service."},{"slug":"field-steal","name":"Field Steal","category":"assist","count":2,"main":"Steal a field card from someone else\u0027s field to yours."},{"slug":"field-transfer","name":"Field Transfer","category":"assist","count":2,"main":"Move 1 field card from your field to someone else\u0027s."},{"slug":"remove-a-field","name":"Remove a Field","category":"assist","count":3,"main":"Remove a field card from anyone\u0027s field."},{"slug":"swap-a-field","name":"Swap a Field","category":"assist","count":2,"main":"Swap a field card on your side with someone else\u0027s."},{"slug":"nope","name":"Nope","category":"assist","count":4,"main":"Negate 1 action."},{"slug":"negate-disaster","name":"Negate Disaster","category":"assist","count":7,"main":"Negate a drawn disaster\u0027s effect for you."},{"slug":"refresh","name":"Refresh","category":"assist","count":2,"main":"Adds 2 actions this turn."},{"slug":"animal-control","name":"Animal Control","category":"plus-minus","count":3,"main":"Remove a gator from your pool."},{"slug":"boom","name":"BOOM!","category":"plus-minus","count":2,"main":"A loud noise scares away 1 gator from your pool."},{"slug":"gator-repellent","name":"Gator Repellent","category":"plus-minus","count":2,"main":"A gator leaves your pool because of the smell."},{"slug":"hippo-costume","name":"Hippo Costume","category":"plus-minus","count":2,"main":"Put on the costume and scare away 1 gator."},{"slug":"all-in","name":"All In","category":"plus-minus","count":1,"main":"Discard your whole hand to remove 1 gator from your pool."},{"slug":"fake-zoo","name":"Fake Zoo","category":"plus-minus","count":2,"main":"A zookeeper moves a gator from your pool to another player\u0027s pool."},{"slug":"fence-hole","name":"Fence Hole","category":"plus-minus","count":2,"main":"A gator from your pool crawls into the pool of the player to your left or right."},{"slug":"gator-grub","name":"Gator Grub","category":"plus-minus","count":2,"main":"Lure a gator from your pool into another player\u0027s pool with bait."},{"slug":"swap-pool","name":"Swap Pool","category":"plus-minus","count":1,"main":"Swap your pool with another player\u0027s."},{"slug":"force-adoption","name":"Force Adoption","category":"plus-minus","count":3,"main":"Add 1 gator to any player\u0027s pool."},{"slug":"bribery","name":"Bribery","category":"plus-minus","count":2,"main":"Pay 4 coins to any player and move 1 gator from your pool to theirs."},{"slug":"animal-control-badge","name":"Animal Control Badge","category":"field","count":1,"main":"Your gator removal service costs 3 coins."},{"slug":"hippo-statue","name":"Hippo Statue","category":"field","count":1,"main":"Scares 1 gator away and prevents new gators from entering your pool."},{"slug":"insurance","name":"Insurance","category":"field","count":1,"main":"Collect 2 coins whenever a gator enters your pool."},{"slug":"kiddie-pool","name":"Kiddie Pool","category":"field","count":1,"main":"Your gators can\u0027t go above 3."},{"slug":"money-back","name":"Money Back","category":"field","count":1,"main":"Get 1 coin back each time you use gator removal service."},{"slug":"investments","name":"Investments","category":"field","count":1,"main":"Collect 2 coins at the start of your turn instead of 1."},{"slug":"tall-fence","name":"Tall Fence","category":"field","count":2,"main":"Prevents gators from entering your pool."},{"slug":"electric-fence","name":"Electric Fence","category":"field","count":1,"main":"Gators can\u0027t enter your pool."},{"slug":"lockdown","name":"Lockdown","category":"field","count":3,"main":"Gators can\u0027t be removed from that pool."},{"slug":"bad-customer","name":"Bad Customer","category":"field","count":1,"main":"Their gator removal service costs 7 coins."},{"slug":"gatorbot","name":"Gatorbot","category":"field","count":1,"main":"Counts as a gator in another player\u0027s pool."},{"slug":"marsh-madness","name":"Marsh Madness","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"swamped-swamp","name":"Swamped Swamp","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"gator-gathering","name":"Gator Gathering","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"caiman-crisis","name":"Caiman Crisis","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"tornadogator","name":"Tornadogator","category":"disaster","count":1,"main":"Everyone gets +1 gator and 1 coin from relief."},{"slug":"mating-season","name":"Mating Season","category":"disaster","count":1,"main":"Every player with an even number of gators gets +1 gator."},{"slug":"tax-collector","name":"Tax Collector","category":"disaster","count":2,"main":"Everyone loses 2 coins."},{"slug":"tsunami","name":"Tsunami","category":"disaster","count":1,"main":"Everyone discards 1 card."},{"slug":"blizzard","name":"Blizzard","category":"disaster","count":1,"main":"All pools freeze, so no gators can leave for one round."},{"slug":"gator","name":"Gator","category":"gator","count":40,"main":"Counts as 1 gator in your pool."}]</script>
+<script type="application/json" id="card-data">[{"slug":"draw-2","name":"Draw 2","category":"assist","count":6,"main":"Draw 2 cards."},{"slug":"graceful-charity","name":"Graceful Charity","category":"assist","count":3,"main":"Draw 3 cards."},{"slug":"trade-in","name":"Trade In","category":"assist","count":2,"main":"Shuffle up to 2 cards from your hand back into the deck."},{"slug":"gator-eyesight","name":"Gator Eyesight","category":"assist","count":3,"main":"Look at the top 3 cards of the deck."},{"slug":"search-deck","name":"Search Deck","category":"assist","count":2,"main":"Search the deck for another assist card."},{"slug":"search-plus-minus","name":"Search Plus/Minus","category":"assist","count":2,"main":"Search the deck for 1 plus/minus card and add it to your hand."},{"slug":"trash-can","name":"Trash Can","category":"assist","count":2,"main":"Search the discard pile and take an assist card."},{"slug":"salvage-field","name":"Salvage Field","category":"assist","count":2,"main":"Search the discard pile for 1 field card and add it to your hand."},{"slug":"treasure","name":"Treasure ★","category":"assist","count":1,"main":"Search the deck or discard pile for any 1 card and add it to your hand."},{"slug":"bandit","name":"Bandit","category":"assist","count":2,"main":"Take a random card from any player\u0027s hand."},{"slug":"help-pls","name":"Help Pls","category":"assist","count":3,"main":"Another player gives you a card of their choosing from their hand."},{"slug":"swap-hand","name":"Swap Hand","category":"assist","count":2,"main":"Swap hands with another player."},{"slug":"stimulus-check","name":"Stimulus Check","category":"assist","count":2,"main":"Get 2 coins."},{"slug":"gold-bandit","name":"Gold Bandit","category":"assist","count":2,"main":"Steal 2 coins from any player."},{"slug":"coupon","name":"Coupon","category":"assist","count":3,"main":"Gator removal service costs 3 coins."},{"slug":"denied","name":"Denied","category":"assist","count":3,"main":"Deny a player\u0027s gator removal service."},{"slug":"field-steal","name":"Field Steal","category":"assist","count":2,"main":"Steal a field card from someone else\u0027s field to yours."},{"slug":"field-transfer","name":"Field Transfer","category":"assist","count":2,"main":"Move 1 field card from any player\u0027s field to any other player."},{"slug":"remove-a-field","name":"Remove a Field","category":"assist","count":3,"main":"Remove a field card from anyone\u0027s field."},{"slug":"swap-a-field","name":"Swap a Field","category":"assist","count":2,"main":"Swap a field card on your side with someone else\u0027s."},{"slug":"nope","name":"Nope","category":"assist","count":4,"main":"Negate 1 action."},{"slug":"negate-disaster","name":"Negate Disaster","category":"assist","count":7,"main":"Negate a drawn disaster\u0027s effect for you."},{"slug":"refresh","name":"Refresh","category":"assist","count":2,"main":"Adds 2 actions this turn."},{"slug":"animal-control","name":"Animal Control","category":"plus-minus","count":3,"main":"Remove a gator from your pool."},{"slug":"boom","name":"BOOM!","category":"plus-minus","count":2,"main":"A loud noise scares away 1 gator from your pool."},{"slug":"gator-repellent","name":"Gator Repellent","category":"plus-minus","count":2,"main":"A gator leaves your pool because of the smell."},{"slug":"hippo-costume","name":"Hippo Costume","category":"plus-minus","count":2,"main":"Put on the costume and scare away 1 gator."},{"slug":"all-in","name":"All In","category":"plus-minus","count":1,"main":"Discard your whole hand to remove 1 gator from your pool."},{"slug":"fake-zoo","name":"Fake Zoo","category":"plus-minus","count":2,"main":"A zookeeper moves a gator from your pool to another player\u0027s pool."},{"slug":"fence-hole","name":"Fence Hole","category":"plus-minus","count":2,"main":"A gator from your pool crawls into the pool of the player to your left or right."},{"slug":"gator-grub","name":"Gator Grub","category":"plus-minus","count":2,"main":"Lure a gator from your pool into another player\u0027s pool with bait."},{"slug":"swap-pool","name":"Swap Pool","category":"plus-minus","count":1,"main":"Swap your pool with another player\u0027s."},{"slug":"force-adoption","name":"Force Adoption","category":"plus-minus","count":3,"main":"Add 1 gator to any player\u0027s pool."},{"slug":"bribery","name":"Bribery","category":"plus-minus","count":2,"main":"Pay 4 coins to any player and move 1 gator from your pool to theirs."},{"slug":"animal-control-badge","name":"Animal Control Badge","category":"field","count":1,"main":"Your gator removal service costs 3 coins."},{"slug":"hippo-statue","name":"Hippo Statue","category":"field","count":1,"main":"Scares 1 gator away and prevents new gators from entering your pool."},{"slug":"insurance","name":"Insurance","category":"field","count":1,"main":"Collect 2 coins whenever a gator enters your pool."},{"slug":"kiddie-pool","name":"Kiddie Pool","category":"field","count":1,"main":"Your gators can\u0027t go above 3."},{"slug":"money-back","name":"Money Back","category":"field","count":1,"main":"Get 1 coin back each time you use gator removal service."},{"slug":"investments","name":"Investments","category":"field","count":1,"main":"Collect 2 coins at the start of your turn instead of 1."},{"slug":"tall-fence","name":"Tall Fence","category":"field","count":2,"main":"Prevents gators from entering your pool."},{"slug":"electric-fence","name":"Electric Fence","category":"field","count":1,"main":"Gators can\u0027t enter your pool."},{"slug":"lockdown","name":"Lockdown","category":"field","count":3,"main":"Gators can\u0027t be removed from that pool."},{"slug":"bad-customer","name":"Bad Customer","category":"field","count":1,"main":"Their gator removal service costs 7 coins."},{"slug":"gatorbot","name":"Gatorbot","category":"field","count":1,"main":"Counts as a gator in another player\u0027s pool."},{"slug":"marsh-madness","name":"Marsh Madness","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"swamped-swamp","name":"Swamped Swamp","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"gator-gathering","name":"Gator Gathering","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"caiman-crisis","name":"Caiman Crisis","category":"disaster","count":1,"main":"Everyone gets +1 gator."},{"slug":"tornadogator","name":"Tornadogator","category":"disaster","count":1,"main":"Everyone gets +1 gator and 1 coin from relief."},{"slug":"mating-season","name":"Mating Season","category":"disaster","count":1,"main":"Every player with an even number of gators gets +1 gator."},{"slug":"tax-collector","name":"Tax Collector","category":"disaster","count":2,"main":"Everyone loses 2 coins."},{"slug":"tsunami","name":"Tsunami","category":"disaster","count":1,"main":"Everyone discards 1 card."},{"slug":"blizzard","name":"Blizzard","category":"disaster","count":1,"main":"All pools freeze, so no gators can leave for one round."},{"slug":"gator","name":"Gator","category":"gator","count":40,"main":"Counts as 1 gator in your pool."}]</script>
 
 <script>
 (function () {
@@ -2252,11 +2272,15 @@ function needs(slug) {
   if (['bandit', 'help-pls', 'swap-hand', 'gold-bandit', 'fake-zoo', 'gator-grub', 'fence-hole', 'swap-pool', 'force-adoption', 'bribery', 'lockdown', 'bad-customer', 'gatorbot'].includes(slug)) return 'player';
   if (slug === 'trade-in') return 'hand';
   if (['field-steal', 'remove-a-field'].includes(slug)) return 'field';
-  if (slug === 'field-transfer') return 'myfield+player';
+  if (slug === 'field-transfer') return 'anyfield+player';
   if (slug === 'swap-a-field') return 'myfield+field';
   return 'none';
 }
-function playerTargets(u, slug) {
+// Field Transfer: who can receive this field card (anyone but its owner, no Electric Fence, not already holding the same card)
+const ftTakers = (owner, f) => L.seats.filter(q => q !== owner && !hasF(q, 'electric-fence') && !hasF(q, f.slug));
+const ftMovable = () => { const out = []; L.seats.forEach(q => P(q).field.forEach((f, i) => { if (ftTakers(q, f).length) out.push({ owner: q, idx: i, f }); })); return out; };
+function playerTargets(u, slug, args) {
+  if (slug === 'field-transfer') { const f = args && P(args.owner) && P(args.owner).field[args.idx]; return f ? ftTakers(args.owner, f) : []; }
   const o = others(u);
   switch (slug) {
     case 'bandit': case 'help-pls': return o.filter(q => P(q).hand.length);
@@ -2266,7 +2290,6 @@ function playerTargets(u, slug) {
     case 'fence-hole': { const n = L.seats.length, i = L.seats.indexOf(u); return [...new Set([L.seats[(i + 1) % n], L.seats[(i + n - 1) % n]])].filter(q => q !== u && canEnter(q, false)); }
     case 'force-adoption': return L.supply > 0 ? o.filter(q => canEnter(q, false)) : [];
     case 'lockdown': case 'bad-customer': return o.filter(q => !hasF(q, slug) && !hasF(q, 'electric-fence'));
-    case 'field-transfer': return o.filter(q => !hasF(q, 'electric-fence'));
   }
   return o;
 }
@@ -2277,7 +2300,8 @@ function whyNot(u, slug) {
   if (L.t.actions <= 0) return 'You have no actions left this turn.';
   const p = P(u), cat = CAT(slug);
   if (cat === 'disaster' || cat === 'gator') return 'This card can\'t be played from your hand.';
-  if (REMOVE_SELF.includes(slug) || slug === 'all-in') return canRemove(u) ? '' : 'Your gators can\'t leave right now.';
+  if (slug === 'all-in') return '';   // All In can't be stopped: ignores Lockdown, Blizzard and every other restriction
+  if (REMOVE_SELF.includes(slug)) return canRemove(u) ? '' : 'Your gators can\'t leave right now.';
   if (MOVE_OUT.includes(slug) || slug === 'bribery') {
     if (!canRemove(u)) return 'Your gators can\'t leave right now.';
     if (slug === 'bribery' && p.coins < 4) return 'You need 4 coins.';
@@ -2293,7 +2317,7 @@ function whyNot(u, slug) {
     return '';
   }
   if (slug === 'field-steal') { if (hasF(u, 'electric-fence')) return 'Electric Fence stops you having other field cards.'; return others(u).some(q => P(q).field.length) ? '' : 'Nobody else has a field card.'; }
-  if (slug === 'field-transfer') return p.field.length ? (playerTargets(u, slug).length ? '' : 'Nobody can take a field card.') : 'You have no field cards.';
+  if (slug === 'field-transfer') return ftMovable().length ? '' : (L.seats.some(q => P(q).field.length) ? 'No field card can be moved right now.' : 'There are no field cards in play.');
   if (slug === 'remove-a-field') return L.seats.some(q => P(q).field.length) ? '' : 'There are no field cards in play.';
   if (slug === 'swap-a-field') return p.field.length && others(u).some(q => P(q).field.length) ? '' : 'You and another player both need a field card.';
   if (slug === 'search-deck') return L.deck.some(s => CAT(s) === 'assist') ? '' : 'No assist cards left in the deck.';
@@ -2311,7 +2335,7 @@ function playCard(slug, args) {
   const tgt = args && args.target ? ` on ${T(args.target)}` : '';
   log(`${T(u)} plays ${NAME(slug)}${tgt}.`);
   const action = { op: 'effect', slug, u, args: args || {} };
-  const eligible = others(u).filter(q => P(q).hand.includes('nope'));
+  const eligible = slug === 'all-in' ? [] : others(u).filter(q => P(q).hand.includes('nope'));   // All In can't be Noped
   if (eligible.length) L.pending = { id: newId(), kind: 'react', react: 'nope', action, actor: u, chain: 0, eligible, responded: [], deadline: Date.now() + WINDOW_MS };
   else L.queue.unshift(action);
   afterChange();
@@ -2323,7 +2347,7 @@ function effect(s) {
   switch (slug) {
     case 'animal-control': case 'boom': case 'gator-repellent': case 'hippo-costume':
       if (canRemove(u)) removeGator(u, NAME(slug)); else log(`${T(u)}'s gators can't leave right now.`); break;
-    case 'all-in': while (p.hand.length) L.discard.push(p.hand.pop()); log(`${T(u)} discards their whole hand.`); if (canRemove(u)) removeGator(u, 'All In'); break;
+    case 'all-in': while (p.hand.length) L.discard.push(p.hand.pop()); log(`${T(u)} discards their whole hand.`); if (p.gators > 0) removeGator(u, 'All In: nothing can stop it'); break;
     case 'fake-zoo': case 'gator-grub': case 'fence-hole': moveGator(u, t, NAME(slug)); break;
     case 'bribery': if (p.coins >= 4 && canRemove(u) && canEnter(t, false)) { p.coins -= 4; P(t).coins += 4; log(`${T(u)} pays 4 coins to ${T(t)}.`); moveGator(u, t, 'Bribery'); } else log('The bribe falls through.'); break;
     case 'swap-pool': { const a = p.gators; p.gators = P(t).gators; P(t).gators = a; log(`${T(u)} and ${T(t)} swap pools.`); checkWin(); break; }
@@ -2352,7 +2376,9 @@ function effect(s) {
     case 'gold-bandit': { const k = Math.min(2, P(t).coins); P(t).coins -= k; p.coins += k; log(`${T(u)} steals ${k} coin${k === 1 ? '' : 's'} from ${T(t)}.`); break; }
     case 'coupon': { L.t.paid = true; L.queue.unshift({ op: 'paid', u, cost: hasF(u, 'bad-customer') ? 7 : 3, coupon: true }); break; }
     case 'field-steal': { const f = P(args.owner).field[args.idx]; if (f) { P(args.owner).field.splice(args.idx, 1); f.by = u; p.field.push(f); log(`${T(u)} steals ${NAME(f.slug)} from ${T(args.owner)}.`); } break; }
-    case 'field-transfer': { const f = p.field[args.idx]; if (f && !hasF(t, 'electric-fence')) { p.field.splice(args.idx, 1); P(t).field.push(f); log(`${T(u)} moves ${NAME(f.slug)} to ${T(t)}.`); } break; }
+    case 'field-transfer': { const from = P(args.owner), f = from && from.field[args.idx];
+      if (f && ftTakers(args.owner, f).includes(t)) { from.field.splice(args.idx, 1); P(t).field.push(f); log(`${T(u)} moves ${NAME(f.slug)} from ${T(args.owner)} to ${T(t)}.`); }
+      else log('Field Transfer has no effect: that card can\'t move there now.'); break; }
     case 'remove-a-field': { const f = P(args.owner).field[args.idx]; if (f) { P(args.owner).field.splice(args.idx, 1); L.discard.push(f.slug); log(`${T(u)} removes ${NAME(f.slug)} from ${T(args.owner)}.`); } break; }
     case 'swap-a-field': { const a = p.field[args.myIdx], b = P(args.owner).field[args.idx]; if (a && b) { p.field[args.myIdx] = b; P(args.owner).field[args.idx] = a; log(`${T(u)} swaps ${NAME(a.slug)} for ${T(args.owner)}'s ${NAME(b.slug)}.`); } break; }
     case 'refresh': L.t.actions += 2; log(`${T(u)} gains 2 actions.`); break;
@@ -2381,14 +2407,24 @@ function endTurn() {
 // ===========================================================================
 // Lobby
 // ===========================================================================
-async function newTable() {
+async function newTable(lastGame) {
   if (!canWrite) return;
   const st = { v: 1, gameId: newId(), status: 'lobby', host: myId, createdAt: Date.now() };
+  if (lastGame && lastGame.winner) st.lastGame = lastGame;
   try { await stateRef.set(st); await seatsCol.doc(myId).set({ joined: true, at: Date.now(), game: st.gameId }); } catch (e) { toast('Could not set up the table (' + (e.code || 'error') + ')'); }
 }
 async function joinTable(join) {
   if (!canWrite || !S) return;
   try { await seatsCol.doc(myId).set({ joined: join, at: Date.now(), game: S.gameId }); } catch (e) { toast('Could not ' + (join ? 'join' : 'leave') + ' (' + (e.code || 'error') + ')'); }
+}
+// After a game: anyone can go back to the lobby. The first player reopens the table (keeping the results); later players just take a seat.
+function gameSummary(st) { return st && st.status === 'over' ? { gameId: st.gameId, winner: st.winner, seats: st.seats, gators: Object.fromEntries(st.seats.map(u => [u, st.players[u].gators])), turnNo: st.turnNo } : null; }
+async function returnToLobby() {
+  if (!canWrite || !S) return;
+  const sum = S.status === 'over' ? gameSummary(S) : S.lastGame;
+  if (sum) victoryClosed = sum.gameId;
+  if (S.status === 'lobby') { renderOverlay(view()); await joinTable(true); return; }
+  if (S.status === 'over') await newTable(sum);
 }
 function lobbyPlayers() { return Object.keys(seatsDocs).filter(u => seatsDocs[u].joined && seatsDocs[u].game === (S && S.gameId)).sort((a, b) => seatsDocs[a].at - seatsDocs[b].at); }
 async function startGame() {
@@ -2482,7 +2518,9 @@ function renderLobby(st) {
   document.body.classList.remove('ingame');
   const ps = lobbyPlayers(), joined = ps.includes(myId), isHost = st.host === myId;
   setStatus(`Waiting for players: ${ps.length} joined`);
+  const lg = st.lastGame;
   $('main').innerHTML = `<div class="panel lobby"><h2 style="margin:0;font-family:var(--display)">Table is open</h2>
+  ${lg ? `<div class="lastgame">🏆 Last game: <b>${esc(nm(lg.winner))} won</b> <button class="btn ghost" id="lgshow">Show results</button></div>` : ''}
   <p class="note" style="margin:0">Send your friends the invite link. Everyone presses Join, then ${isHost ? 'you press' : 'the host presses'} Start. Turn order is random.</p>
   <div class="seats">${ps.map(u => `<div class="seat">${personHTML(u)}${u === st.host ? '<span class="tag">Host</span>' : ''}</div>`).join('') || '<span class="note">Nobody has joined yet.</span>'}</div>
   <div class="actions">${canWrite ? (joined ? '<button class="btn ghost" id="leave">Leave</button>' : '<button class="btn gold" id="join">Join the game</button>') : '<span class="note">Ask the owner to invite you as an Editor to play.</span>'}
@@ -2491,6 +2529,8 @@ function renderLobby(st) {
   const lv = $('leave'); if (lv) lv.onclick = () => joinTable(false);
   const s = $('start'); if (s) s.onclick = startGame;
   const r = $('reset'); if (r) r.onclick = () => stateRef.delete().catch(() => {});
+  const ls = $('lgshow'); if (ls) ls.onclick = () => { victoryClosed = null; renderOverlay(st); };
+  renderOverlay(st);
 }
 let lastLogN = 0;
 function renderTable(st) {
@@ -2533,7 +2573,7 @@ function renderTable(st) {
     <span class="scount">${GATOR_ICON}<b>${st.players[u].gators}</b></span>${st.players[u].gators === fewest && !over ? '<span class="tag">Closest to winning</span>' : ''}</div>`).join('')}</div>`;
   // One-screen layout: scoreboard on top, table on the left, log on the right, your hand along the bottom.
   document.body.classList.add('ingame');
-  $('main').innerHTML = `<div class="game"><div class="g-top">${over ? `<div class="overbar"><span class="winner">${esc(nm(st.winner))} ${st.winner === myId ? 'win' : 'wins'}!</span>${canWrite ? '<button class="btn gold" id="again">Set up a new table</button>' : ''}</div>` : ''}
+  $('main').innerHTML = `<div class="game"><div class="g-top">${over ? `<div class="overbar"><span class="winner">${esc(nm(st.winner))} ${st.winner === myId ? 'win' : 'wins'}!</span>${canWrite ? '<button class="btn gold" id="again">Return to lobby</button>' : ''}<button class="btn ghost" id="vshow">Show results</button></div>` : ''}
     ${score}</div>
     <div class="g-table"><div class="table">
       ${oppIds.map((u, i) => seat(u, areas[i])).join('')}
@@ -2567,7 +2607,8 @@ function renderTable(st) {
   const c = $('coin'); if (c) c.onclick = takeCoin;
   const p = $('pay'); if (p) p.onclick = payRemoval;
   const e = $('end'); if (e) e.onclick = endTurn;
-  const a = $('again'); if (a) a.onclick = newTable;
+  const a = $('again'); if (a) a.onclick = returnToLobby;
+  const vs = $('vshow'); if (vs) vs.onclick = () => { victoryClosed = null; modalState = null; renderOverlay(view()); };
   renderOverlay(st);
 }
 
@@ -2577,13 +2618,65 @@ function closeModal() { modalState = null; renderOverlay(view()); }
 function openCard(slug, viewOnly) { modalState = { type: 'card', slug, viewOnly }; renderOverlay(view()); }
 function renderOverlay(st) {
   const ov = $('overlay'); ov.innerHTML = '';
-  if (!st || st.status === 'lobby') return;
+  if (st && st.status === 'lobby') { if (st.lastGame && victoryClosed !== st.lastGame.gameId) renderVictory(st.lastGame, ov, st); return; }
+  if (!st) return;
   const p = st.pending;
   // Choices that are mine take priority
   if (p && p.kind === 'choose' && st.status === 'playing' && ((p.for === myId) || (p.choice === 'tsunami' && p.waiting.includes(myId)))) return renderChoice(st, p, ov);
   if (p && p.kind === 'react' && st.status === 'playing' && p.eligible.includes(myId) && !p.responded.includes(myId)) renderReaction(st, p, ov);
   else if (p && st.status === 'playing') renderWaiting(st, p, ov);
+  if (st.status === 'over' && st.winner && victoryClosed !== st.gameId && !modalState) renderVictory(gameSummary(st), ov, st);
   if (modalState) renderModal(st, ov);
+}
+
+// Victory screen: shown to everyone when someone clears their pool, with confetti once per game.
+let victoryClosed = null, confettiFor = null;
+function renderVictory(g, ov, st) {
+  // g: game summary { gameId, winner, seats, gators, turnNo }; st: the current table (over, or the lobby after it)
+  const w = g.winner, won = w === myId, round = Math.max(1, Math.ceil(g.turnNo / g.seats.length));
+  const inLobby = st.status === 'lobby', seated = inLobby && lobbyPlayers().includes(myId);
+  const order = g.seats.slice().sort((a, b) => (a === w ? -1 : b === w ? 1 : g.gators[a] - g.gators[b]));
+  const rows = order.map((u, i) => `<li class="${u === w ? 'win' : ''}"><span class="vplace">${i + 1}</span>${personHTML(u)}${u === w ? '<span class="tag">Winner</span>' : ''}<span class="vleft">${GATOR_ICON}<b>${g.gators[u]}</b></span></li>`).join('');
+  const m = sheet(ov, `<div class="victory">
+    <div class="vtrophy" aria-hidden="true"><svg viewBox="0 0 240 140"><use href="#k-gator"/></svg></div>
+    <div class="vkicker">Pool cleared!</div>
+    <h2 class="vtitle">${won ? 'You win!' : esc(nm(w)) + ' wins!'}</h2>
+    <p class="note">${won ? 'You' : esc(nm(w))} cleared every gator from the pool in round ${round}.</p>
+    <ol class="vstand" aria-label="Gators left in each pool">${rows}</ol>
+    ${inLobby ? `<p class="note vlobby">${seated ? 'You have a seat in the lobby for the next game.' : 'The table is back in the lobby for the next game.'}</p>` : ''}
+    <div class="actions">${canWrite && !seated ? '<button class="btn gold" id="vlobby">Return to lobby</button>' : ''}<button class="btn ghost" id="vclose">${inLobby ? 'Close' : 'Look at the table'}</button></div>
+  </div>`);
+  m.querySelector('.sheet').classList.add('vsheet');
+  const close = () => { victoryClosed = g.gameId; renderOverlay(view()); };
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  m.querySelector('#vclose').onclick = close;
+  const back = m.querySelector('#vlobby'); if (back) back.onclick = returnToLobby;
+  if (confettiFor !== g.gameId) { confettiFor = g.gameId; launchConfetti(); }
+}
+function launchConfetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas'); cv.className = 'confetti'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const COLORS = ['#F2C744', '#FFF6D6', '#7FD87A', '#4CAF50', '#FF9A3C', '#5BB8E8', '#FF6F91'];
+  const W = () => innerWidth, H = () => innerHeight, bits = [];
+  const add = (x, y, n, ang, spread, speed) => { for (let i = 0; i < n; i++) { const a = ang + (Math.random() - 0.5) * spread, v = speed * (0.55 + Math.random() * 0.6);
+    bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3, c: COLORS[i % COLORS.length], round: Math.random() < 0.25, life: 0 }); } };
+  // Two cannons from the bottom corners, then a shower from the top
+  add(0, H(), 90, -Math.PI / 3, 0.7, 19); add(W(), H(), 90, -Math.PI * 2 / 3, 0.7, 19);
+  setTimeout(() => { for (let i = 0; i < 70; i++) add(Math.random() * W(), -20, 1, Math.PI / 2, 0.6, 3); }, 500);
+  const t0 = performance.now();
+  const tick = now => {
+    ctx.clearRect(0, 0, W(), H());
+    bits.forEach(b => { b.vy += 0.32; b.vx *= 0.99; b.vy *= 0.99; b.x += b.vx + Math.sin((now / 300) + b.r) * 0.6; b.y += b.vy; b.r += b.vr; b.life++;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c;
+      if (b.round) { ctx.beginPath(); ctx.arc(0, 0, b.w / 2, 0, 6.28); ctx.fill(); } else ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.life / 8)) + 1);
+      ctx.restore(); });
+    for (let i = bits.length - 1; i >= 0; i--) if (bits[i].y > H() + 40) bits.splice(i, 1);
+    if (bits.length && now - t0 < 7000) requestAnimationFrame(tick); else { removeEventListener('resize', size); cv.remove(); }
+  };
+  requestAnimationFrame(tick);
 }
 function sheet(ov, html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; ov.appendChild(m); m.addEventListener('click', e => { if (e.target === m && modalState) closeModal(); }); return m; }
 function renderModal(st, ov) {
@@ -2615,7 +2708,7 @@ function renderModal(st, ov) {
     return;
   }
   if (ms.type === 'player') {
-    const ts = playerTargets(myId, slug);
+    const ts = playerTargets(myId, slug, ms.args);
     const m = sheet(ov, `<h2>${esc(NAME(slug))}: choose a player</h2><div class="options">${ts.map(u => `<button class="btn" data-t="${esc(u)}">${esc(nm(u))} · ${L.players[u].gators} gators · ${L.players[u].coins} coins</button>`).join('')}</div><div class="actions"><button class="btn ghost" id="close">Cancel</button></div>`);
     m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const a = Object.assign({}, ms.args || {}, { target: b.dataset.t }); modalState = null; playCard(slug, a); });
     m.querySelector('#close').onclick = closeModal; return;
@@ -2634,12 +2727,13 @@ function renderModal(st, ov) {
     const step = ms.step || (needs(slug).startsWith('myfield') ? 'mine' : 'any');
     let list = [];
     if (step === 'mine') list = L.players[myId].field.map((f, i) => ({ owner: myId, idx: i, f }));
+    else if (slug === 'field-transfer') list = ftMovable();
     else L.seats.forEach(u => { if (slug !== 'remove-a-field' && u === myId) return; L.players[u].field.forEach((f, i) => list.push({ owner: u, idx: i, f })); });
-    const title = step === 'mine' ? 'choose one of your field cards' : slug === 'remove-a-field' ? 'choose a field card to remove' : 'choose another player\'s field card';
+    const title = step === 'mine' ? 'choose one of your field cards' : slug === 'remove-a-field' ? 'choose a field card to remove' : slug === 'field-transfer' ? 'choose a field card to move' : 'choose another player\'s field card';
     const m = sheet(ov, `<h2>${esc(NAME(slug))}: ${esc(title)}</h2><div class="options">${list.map((o, k) => `<button class="btn" data-k="${k}">${esc(NAME(o.f.slug))} · ${esc(nm(o.owner))}</button>`).join('')}</div><div class="actions"><button class="btn ghost" id="close">Cancel</button></div>`);
     m.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
       const o = list[+b.dataset.k];
-      if (slug === 'field-transfer') { modalState = { type: 'player', slug, args: { idx: o.idx } }; renderOverlay(view()); return; }
+      if (slug === 'field-transfer') { modalState = { type: 'player', slug, args: { owner: o.owner, idx: o.idx } }; renderOverlay(view()); return; }
       if (slug === 'swap-a-field' && step === 'mine') { modalState = { type: 'field', slug, step: 'theirs', args: { myIdx: o.idx } }; renderOverlay(view()); return; }
       const a = Object.assign({}, ms.args || {}, { owner: o.owner, idx: o.idx }); modalState = null; playCard(slug, a);
     });
