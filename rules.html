@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>How to Play Lator Gator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<!-- Built by tools/build-cards.ps1 from cards/src/rules-page.html. ICON placeholders become embedded icons. -->
+<style>
+/* Layout: a printed rulebook on cream paper. One reading column; big friendly headings, the turn as a numbered track, card types as a 2x2 tile set. */
+:root{
+  --paper:#FFF8E4; --sheet:#FFFDF4; --ink:#1B2E22; --soft:#4F5E54; --line:#E6DBBE;
+  --green:#256B45; --deep:#14401F; --gold:#E0A93A; --goldsoft:#FCEFC4;
+  --assist:#256B45; --pm:#2A6A93; --field:#8A6A2A; --disaster:#8E2F1C; --warn:#B0461F;
+  --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55}
+.page{max-width:880px; margin:0 auto; padding-block:40px 72px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; gap:44px}
+h1,h2,h3{font-family:var(--display); color:var(--deep); margin:0; line-height:1.1; text-wrap:balance}
+h2{font-size:30px; font-weight:700}
+h3{font-size:21px; font-weight:600}
+p{margin:0}
+b, strong{font-weight:800; color:var(--deep)}
+
+.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px)); padding-top:calc(env(safe-area-inset-top, 0px) + 44px); padding-bottom:36px; background:var(--green); color:#FFF6D6; position:relative; overflow:hidden}
+.hero::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 100%, transparent 0 15px, rgba(0,0,0,0.13) 16px 18px, transparent 19px) 0 0 / 40px 20px, radial-gradient(circle at 50% 100%, transparent 0 15px, rgba(0,0,0,0.13) 16px 18px, transparent 19px) 20px 10px / 40px 20px; opacity:0.9}
+.hero-in{position:relative; max-width:880px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; gap:14px}
+.hero .kicker{font-family:var(--display); font-weight:500; letter-spacing:3px; text-transform:uppercase; font-size:14px; color:#CFE8D6}
+.hero h1{color:#FFF6D6; font-size:clamp(38px, 7vw, 64px); text-shadow:0 4px 0 rgba(0,0,0,0.25)}
+.hero p{font-size:19px; max-width:58ch; color:#EAF4EC}
+.goal{display:inline-flex; align-items:center; gap:12px; align-self:flex-start; background:#FFF6D6; color:var(--deep); border-radius:999px; padding:10px 20px 10px 12px; font-family:var(--display); font-weight:600; font-size:19px; box-shadow:0 4px 0 rgba(0,0,0,0.2)}
+.facts{display:flex; flex-wrap:wrap; gap:8px}
+.facts span{font-family:var(--display); font-weight:500; font-size:16px; padding:5px 14px; border-radius:999px; border:2px solid rgba(255,246,214,0.45); color:#FFF6D6}
+.goal .ring{width:34px; height:34px; border-radius:50%; background:var(--gold); display:grid; place-items:center; font-size:18px; color:var(--deep)}
+
+section{display:flex; flex-direction:column; gap:16px}
+.lede{color:var(--soft); max-width:65ch}
+
+.setup{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
+.stat{background:var(--sheet); border:2px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:4px}
+.stat .num{font-family:var(--display); font-weight:700; font-size:46px; line-height:1; color:var(--green)}
+.stat .what{font-family:var(--display); font-weight:600; font-size:19px; color:var(--deep)}
+.stat .note{font-size:15px; color:var(--soft)}
+
+.turn{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; counter-reset:step}
+.turn li{counter-increment:step; display:grid; grid-template-columns:52px 1fr; gap:16px; align-items:start; background:var(--sheet); border:2px solid var(--line); border-radius:18px; padding:16px 18px}
+.turn li::before{content:counter(step); width:44px; height:44px; border-radius:50%; background:var(--green); color:#FFF6D6; font-family:var(--display); font-weight:700; font-size:22px; display:grid; place-items:center}
+.turn li.check::before{background:var(--warn)}
+.turn li > div{display:flex; flex-direction:column; gap:4px; min-width:0}
+.turn .when{font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--soft)}
+
+.choices{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:stretch}
+.choice{background:var(--sheet); border:2px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:6px}
+.or{align-self:center; font-family:var(--display); font-weight:700; color:var(--soft)}
+
+.ways{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.way{border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:8px; background:var(--sheet); border:2px solid var(--line)}
+.way ul{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:4px}
+.way .tag{align-self:flex-start; font-family:var(--display); font-weight:600; font-size:14px; letter-spacing:1px; padding:4px 12px; border-radius:999px; background:var(--goldsoft); color:#7A4E08}
+
+.callout{border-radius:18px; padding:20px 22px; display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start}
+.callout.warn{background:#FBE6DA; border:2px solid #EDBFA5}
+.callout.disaster{background:#F6E1DC; border:2px solid #DDB2A8}
+.callout .icon{width:52px; height:52px}
+.callout .eight{width:52px; height:52px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #FFF3B0, #F2C744 55%, #C9921C); border:3px solid #8A5A0B; display:grid; place-items:center; font-family:var(--display); font-weight:700; font-size:19px; color:#5A3E08; box-sizing:border-box}
+.callout > div{display:flex; flex-direction:column; gap:6px; min-width:0}
+
+.types{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.type{background:var(--sheet); border:2px solid var(--line); border-top:8px solid var(--c); border-radius:18px; padding:18px; display:grid; grid-template-columns:56px 1fr; gap:14px; align-items:start}
+.type img{width:56px; height:56px}
+.type > div{display:flex; flex-direction:column; gap:6px; min-width:0}
+.type .count{font-size:14px; font-weight:700; color:var(--c); letter-spacing:0.5px; text-transform:uppercase}
+.type .eg{font-size:15px; color:var(--soft)}
+
+.costs{width:100%; border-collapse:collapse; background:var(--sheet); border:2px solid var(--line); border-radius:18px; overflow:hidden; font-size:16px}
+.costs th, .costs td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+.costs th{font-family:var(--display); font-weight:600; color:var(--deep); background:var(--goldsoft)}
+.costs tr:last-child td{border-bottom:0}
+.costs td:first-child{font-weight:800; white-space:nowrap}
+.costs .price{font-family:var(--display); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+.table-wrap{overflow-x:auto; border-radius:18px}
+
+.example{background:var(--sheet); border:2px dashed #C9B98F; border-radius:18px; padding:20px 22px; display:flex; flex-direction:column; gap:10px}
+.example ol{margin:0; padding-left:22px; display:flex; flex-direction:column; gap:6px}
+.coins{font-family:var(--display); font-weight:600; color:#7A4E08; background:var(--goldsoft); border-radius:8px; padding:0 6px; white-space:nowrap; font-variant-numeric:tabular-nums}
+
+.faq{display:flex; flex-direction:column; gap:10px}
+.faq details{background:var(--sheet); border:2px solid var(--line); border-radius:14px; padding:14px 18px}
+.faq summary{cursor:pointer; font-family:var(--display); font-weight:600; font-size:18px; color:var(--deep)}
+.faq details p{margin-top:8px}
+.faq summary:focus-visible, a:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:6px}
+
+.cheat{background:var(--deep); color:#FFF6D6; border-radius:22px; padding:24px; display:flex; flex-direction:column; gap:14px}
+.cheat h2{color:#FFF6D6}
+.cheat ul{margin:0; padding-left:20px; display:grid; grid-template-columns:1fr 1fr; gap:6px 28px}
+.cheat b{color:#FFE28A}
+a{color:var(--green); font-weight:700}
+
+@media (max-width: 640px){
+  .setup{grid-template-columns:1fr}
+  .choices{grid-template-columns:1fr}
+  .or{justify-self:center}
+  .ways, .types{grid-template-columns:1fr}
+  .cheat ul{grid-template-columns:1fr}
+  .stat{flex-direction:row; align-items:baseline; gap:12px; flex-wrap:wrap}
+}
+</style>
+
+<header class="hero">
+<div class="hero-in">
+<div class="kicker">The rulebook</div>
+<h1>How to Play Lator Gator</h1>
+<p>Gators keep crawling into your backyard pool. Use cards and coins to get them out, and push them into everyone else's pool while you're at it.</p>
+<div class="goal"><span class="ring">★</span>Be the first to clear every gator from your pool.</div>
+<div class="facts"><span>2–5 players</span><span>Anyone can go first</span></div>
+</div>
+</header>
+
+<main class="page">
+
+<section id="setup">
+<h2>Setting up</h2>
+<p class="lede">Shuffle the deck. Then give every player:</p>
+<div class="setup">
+<div class="stat"><span class="num">5</span><span class="what">cards</span><span class="note">dealt into your hand</span></div>
+<div class="stat"><span class="num">4</span><span class="what">gators</span><span class="note">placed in your pool</span></div>
+<div class="stat"><span class="num">3</span><span class="what">coins</span><span class="note">to start your savings</span></div>
+</div>
+<p class="lede">Pick anyone to go first, then play goes around the table. When the deck runs out, shuffle the discard pile and use it as the new deck.</p>
+</section>
+
+<section id="turn">
+<h2>Your turn</h2>
+<p class="lede">On your turn, follow these steps in order.</p>
+<ol class="turn">
+<li class="check"><div><span class="when">Before anything else</span><h3>Check your coins</h3><p>Got <b>8 or more coins</b>? You must pay to remove a gator right now (see <a href="#forced">Forced removal</a>).</p></div></li>
+<li><div><span class="when">Start of turn</span><h3>Draw 1 card and collect 1 coin</h3><p>With <b>Investments</b> on your field, collect 2 coins instead.</p></div></li>
+<li><div><span class="when">Main part</span><h3>Take up to 2 actions</h3><p>Play cards, collect coins, and remove gators. See <a href="#actions">Actions</a> below.</p></div></li>
+<li><div><span class="when">End of turn</span><h3>Wrap up</h3><p><b>Drew a Disaster this turn?</b> Draw 1 more card.</p><p><b>More than 7 cards in your hand?</b> Discard until you have 7.</p></div></li>
+</ol>
+</section>
+
+<section id="actions">
+<h2>Actions</h2>
+<p class="lede">You get <b>2 actions</b> every turn. Each action is one of these:</p>
+<div class="choices">
+<div class="choice"><h3>Play a card</h3><p>Any card from your hand. Every card you play uses up 1 action.</p></div>
+<div class="or">or</div>
+<div class="choice"><h3>Collect 1 coin</h3><p>Don't want to play a card? Take a coin instead.</p></div>
+</div>
+<p class="lede">Some cards change this. <b>Refresh</b> costs 1 action and gives you 2 more. <b>Negate Disaster</b> can be played on anyone's turn and doesn't use an action.</p>
+</section>
+
+<section id="removing">
+<h2>Getting rid of gators</h2>
+<p class="lede">There are two ways to remove a gator from your pool, and you can use both in the same turn.</p>
+<div class="ways">
+<div class="way">
+<span class="tag">Costs 1 action</span>
+<h3>Play a card</h3>
+<ul>
+<li>Plus/Minus cards like <b>Animal Control</b>, <b>BOOM!</b> and <b>Hippo Costume</b> remove gators.</li>
+<li>Remove as many gators this way as your actions allow.</li>
+</ul>
+</div>
+<div class="way">
+<span class="tag">Free: no action</span>
+<h3>Pay the removal service</h3>
+<ul>
+<li>Pay <span class="coins">5 coins</span> to remove 1 gator.</li>
+<li>Only <b>once per turn</b>.</li>
+<li>Paying with a <b>Coupon</b> counts as 1 action in total (the Coupon is the action).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="forced">
+<div class="callout warn">
+<div class="eight" aria-hidden="true">8+</div>
+<div>
+<h2>Forced removal</h2>
+<p>Saving up has a limit. If you have <b>8 or more coins</b> at the very start of your turn (before you draw or collect), you <b>must</b> pay the removal service to remove a gator first. Then take your turn as normal.</p>
+<p><b>Nothing can stop a forced removal.</b> It goes through even if your pool is under <b>Lockdown</b>, and cards like <b>Denied</b> and <b>Nope</b> can't block it.</p>
+<p>A forced removal costs <span class="coins">5 coins</span>, or <span class="coins">7 coins</span> if <b>Bad Customer</b> is on your field. Cards that help with removal don't apply: <b>Animal Control Badge</b> doesn't lower it, and <b>Money Back</b> doesn't give a coin back.</p>
+<p>That counts as your one paid removal, so you can't pay to remove another gator this turn. You can still remove more with cards.</p>
+</div>
+</div>
+</section>
+
+<section id="disasters">
+<div class="callout disaster">
+<img class="icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMyIDIyIDI3NiAyNzYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRGlzYXN0ZXIiPgogIDwhLS0gRGlzYXN0ZXIgaWNvbjogcmFkaWF0aW9uIHRyZWZvaWwgd2l0aCBhICJEIiBpbiB0aGUgbWlkZGxlLiBSZWNvbG9yIHZpYSB0aGUgc3R5bGUgYmxvY2suIC0tPgogIDxzdHlsZT4KICAgIC5kaXNje2ZpbGw6dmFyKC0taWNvbi1kYXJrLCMwMDAwMDApOyBzdHJva2U6dmFyKC0taWNvbi1oYXphcmQsI0Y1ODIxRil9CiAgICAuaGF6YXJke2ZpbGw6dmFyKC0taWNvbi1oYXphcmQsI0Y1ODIxRil9CiAgPC9zdHlsZT4KICA8Y2lyY2xlIGNsYXNzPSJkaXNjIiBjeD0iMTcwIiBjeT0iMTYwIiByPSIxMzIiIHN0cm9rZS13aWR0aD0iNiIvPgogIDxnIGNsYXNzPSJoYXphcmQiPgogICAgPHBhdGggZD0iTTE4NyAxODkuNCBMMjI0IDI1My41IEExMDggMTA4IDAgMCAxIDExNiAyNTMuNSBMMTUzIDE4OS40IEEzNCAzNCAwIDAgMCAxODcgMTg5LjQgWiIvPgogICAgPHBhdGggZD0iTTEzNiAxNjAgTDYyIDE2MCBBMTA4IDEwOCAwIDAgMSAxMTYgNjYuNSBMMTUzIDEzMC42IEEzNCAzNCAwIDAgMCAxMzYgMTYwIFoiLz4KICAgIDxwYXRoIGQ9Ik0xODcgMTMwLjYgTDIyNCA2Ni41IEExMDggMTA4IDAgMCAxIDI3OCAxNjAgTDIwNCAxNjAgQTM0IDM0IDAgMCAwIDE4NyAxMzAuNiBaIi8+CiAgICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNTAgMTM5IEgxNzEgUTE5MyAxMzkgMTkzIDE2MCBRMTkzIDE4MSAxNzEgMTgxIEgxNTAgWiBNMTYyIDE1MCBIMTcwIFExODEgMTUwIDE4MSAxNjAgUTE4MSAxNzAgMTcwIDE3MCBIMTYyIFoiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="">
+<div>
+<h2>Disasters</h2>
+<p>Disaster cards hit everyone the moment they're drawn: more gators, lost coins, discarded cards or frozen pools.</p>
+<p>If you draw one, you get a little help: <b>draw 1 extra card when you end your turn</b>. A <b>Negate Disaster</b> card cancels a disaster's effect for you, on anyone's turn.</p>
+</div>
+</div>
+</section>
+
+<section id="cards">
+<h2>The four kinds of cards</h2>
+<p class="lede">The icon in each card's top corner tells you its kind. Besides these, there are 40 Gator cards: they're the gators that sit in the pools.</p>
+<div class="types">
+<div class="type" style="--c:var(--assist)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDIwIDIxNiAyODQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQXNzaXN0Ij4KICA8IS0tIEFzc2lzdCBpY29uOiBzdXBwbHkgY3JhdGUgZHJvcHBpbmcgYnkgcGFyYWNodXRlLCBtYXJrZWQgIkEiLCBhbGwgY2VudGVyZWQgb24geCA9IDE2OC4gUmVjb2xvciB2aWEgdGhlIHN0eWxlIGJsb2NrLiAtLT4KICA8c3R5bGU+CiAgICAuaW5re2ZpbGw6dmFyKC0taWNvbi1pbmssIzE0NDAxRik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC51bmRlcntmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC5wYXBlcntmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENil9CiAgICAubGluZXtmaWxsOm5vbmU7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICA8L3N0eWxlPgogIDxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBjbGFzcz0iaW5rIiBkPSJNNzQgMTA2IEM3OCA2MiAxMTggMzAgMTY4IDMwIEMyMTggMzAgMjU4IDYyIDI2MiAxMDYgUTIxNCA5NCAxNjggMTAwIFExMjIgOTQgNzQgMTA2IFoiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPHBhdGggY2xhc3M9InVuZGVyIiBkPSJNNzQgMTA2IFExMjIgOTQgMTY4IDEwMCBRMjE0IDk0IDI2MiAxMDYgUTIxNiAxMTQgMTY4IDExMCBRMTIwIDExNCA3NCAxMDYgWiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICA8cGF0aCBjbGFzcz0ibGluZSIgZD0iTTc4IDEwOCBMMTM0IDE4OCBNMTY4IDExMCBMMTY4IDE4OCBNMjU4IDEwOCBMMjAyIDE4OCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICA8cmVjdCBjbGFzcz0iaW5rIiB4PSIxMDgiIHk9IjE4NiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMDgiIHJ4PSI0IiBzdHJva2Utd2lkdGg9IjAiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9InBhcGVyIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNTIgMjYwIFYyMzggUTE1MiAyMjAgMTY4IDIyMCBRMTg0IDIyMCAxODQgMjM4IFYyNjAgSDE3NSBWMjQ5IEgxNjEgVjI2MCBaIE0xNjEgMjQxIEgxNzUgVjIzOCBRMTc1IDIyOSAxNjggMjI5IFExNjEgMjI5IDE2MSAyMzggWiIvPgogIDxyZWN0IGNsYXNzPSJwYXBlciIgeD0iMTQ2IiB5PSIyNjUiIHdpZHRoPSI0NCIgaGVpZ2h0PSI1IiByeD0iMSIvPgo8L3N2Zz4K" alt=""><div><span class="count">Assist · 62 cards</span><h3>Help yourself</h3><p>Draw and search for cards, steal from other players, earn coins, move field cards around, and cancel other players' moves.</p><p class="eg">Draw 2, Bandit, Stimulus Check, Nope</p></div></div>
+<div class="type" style="--c:var(--pm)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwIDI2IDIwMCAyMDYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iUGx1cy9NaW51cyI+CiAgPCEtLSBQbHVzL01pbnVzIGljb246IGJsdWUgcGx1cyB3aXRoIGEgYmxhY2sgbWludXMgYmFyIGxhaWQgb3ZlciBpdC4gUmVjb2xvciB2aWEgdGhlIHN0eWxlIGJsb2NrLiAtLT4KICA8c3R5bGU+CiAgICAucGx1c3tmaWxsOnZhcigtLWljb24tcGx1cywjMDBBMkU4KX0KICAgIC5taW51c3tmaWxsOnZhcigtLWljb24tbWludXMsIzAwMDAwMCl9CiAgPC9zdHlsZT4KICA8cmVjdCBjbGFzcz0icGx1cyIgeD0iMTA4IiB5PSIzNiIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjE4NiIvPgogIDxyZWN0IGNsYXNzPSJwbHVzIiB4PSI0MCIgeT0iMTA3IiB3aWR0aD0iMTgxIiBoZWlnaHQ9IjQ0Ii8+CiAgPHJlY3QgY2xhc3M9Im1pbnVzIiB4PSI0OSIgeT0iMTE1IiB3aWR0aD0iMTYzIiBoZWlnaHQ9IjI4Ii8+Cjwvc3ZnPgo=" alt=""><div><span class="count">Plus/Minus · 22 cards</span><h3>Move gators</h3><p>Remove gators from your pool, send them to someone else's, swap whole pools, or add gators to an opponent.</p><p class="eg">Animal Control, Gator Grub, Swap Pool, Force Adoption</p></div></div>
+<div class="type" style="--c:var(--field)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYyIDM0IDIxMiAzMDIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRmllbGQiPgogIDwhLS0gRmllbGQgaWNvbjogbWFwIHBpbiBtYXJrZWQgIkYiIG9uIGEgcm91bmQgYmFzZSwgYWxsIGNlbnRlcmVkIG9uIHggPSAxNjguIFJlY29sb3IgdmlhIHRoZSBzdHlsZSBibG9jay4gLS0+CiAgPHN0eWxlPgogICAgLmlua3tmaWxsOnZhcigtLWljb24taW5rLCMxNDQwMUYpOyBzdHJva2U6dmFyKC0taWNvbi1pbmssIzE0NDAxRil9CiAgICAuYmFzZXtmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC5tYXJre2ZpbGw6dmFyKC0taWNvbi1wYXBlciwjRkZGNkQ2KTsgc3Ryb2tlOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENil9CiAgPC9zdHlsZT4KICA8ZWxsaXBzZSBjbGFzcz0iYmFzZSIgY3g9IjE2OCIgY3k9IjMwMiIgcng9IjU4IiByeT0iMjgiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGNsYXNzPSJpbmsiIGQ9Ik0xNjggMzA4IEMxMzAgMjUyIDcwIDIwMCA3MCAxNDAgQzcwIDgyIDExNCA0MiAxNjggNDIgQzIyMiA0MiAyNjYgODIgMjY2IDE0MCBDMjY2IDIwMCAyMDYgMjUyIDE2OCAzMDggWiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggY2xhc3M9Im1hcmsiIGQ9Ik0xMzAgOTggSDIwNiBWMTI0IEgxNjAgVjEzNCBIMjAwIFYxNTggSDE2MCBWMTg0IEgxMzAgWiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt=""><div><span class="count">Field · 14 cards</span><h3>Stay in play</h3><p>Placed on a field and keep working turn after turn. Protect your own pool, or put a nasty one on an opponent's field.</p><p class="eg">Tall Fence, Insurance, Lockdown, Gatorbot</p></div></div>
+<div class="type" style="--c:var(--disaster)"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMyIDIyIDI3NiAyNzYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRGlzYXN0ZXIiPgogIDwhLS0gRGlzYXN0ZXIgaWNvbjogcmFkaWF0aW9uIHRyZWZvaWwgd2l0aCBhICJEIiBpbiB0aGUgbWlkZGxlLiBSZWNvbG9yIHZpYSB0aGUgc3R5bGUgYmxvY2suIC0tPgogIDxzdHlsZT4KICAgIC5kaXNje2ZpbGw6dmFyKC0taWNvbi1kYXJrLCMwMDAwMDApOyBzdHJva2U6dmFyKC0taWNvbi1oYXphcmQsI0Y1ODIxRil9CiAgICAuaGF6YXJke2ZpbGw6dmFyKC0taWNvbi1oYXphcmQsI0Y1ODIxRil9CiAgPC9zdHlsZT4KICA8Y2lyY2xlIGNsYXNzPSJkaXNjIiBjeD0iMTcwIiBjeT0iMTYwIiByPSIxMzIiIHN0cm9rZS13aWR0aD0iNiIvPgogIDxnIGNsYXNzPSJoYXphcmQiPgogICAgPHBhdGggZD0iTTE4NyAxODkuNCBMMjI0IDI1My41IEExMDggMTA4IDAgMCAxIDExNiAyNTMuNSBMMTUzIDE4OS40IEEzNCAzNCAwIDAgMCAxODcgMTg5LjQgWiIvPgogICAgPHBhdGggZD0iTTEzNiAxNjAgTDYyIDE2MCBBMTA4IDEwOCAwIDAgMSAxMTYgNjYuNSBMMTUzIDEzMC42IEEzNCAzNCAwIDAgMCAxMzYgMTYwIFoiLz4KICAgIDxwYXRoIGQ9Ik0xODcgMTMwLjYgTDIyNCA2Ni41IEExMDggMTA4IDAgMCAxIDI3OCAxNjAgTDIwNCAxNjAgQTM0IDM0IDAgMCAwIDE4NyAxMzAuNiBaIi8+CiAgICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNTAgMTM5IEgxNzEgUTE5MyAxMzkgMTkzIDE2MCBRMTkzIDE4MSAxNzEgMTgxIEgxNTAgWiBNMTYyIDE1MCBIMTcwIFExODEgMTUwIDE4MSAxNjAgUTE4MSAxNzAgMTcwIDE3MCBIMTYyIFoiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><div><span class="count">Disaster · 10 cards</span><h3>Hit everyone</h3><p>Happen as soon as they're drawn and affect every player. Draw an extra card at the end of your turn when you get one.</p><p class="eg">Marsh Madness, Tax Collector, Blizzard</p></div></div>
+</div>
+</section>
+
+<section id="costs">
+<h2>What changes the removal price</h2>
+<p class="lede">The removal service normally costs <span class="coins">5 coins</span>. These cards change that:</p>
+<div class="table-wrap">
+<table class="costs">
+<thead><tr><th>Card</th><th>Effect</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td>Coupon</td><td>Assist card, used once</td><td class="price">3 coins</td></tr>
+<tr><td>Animal Control Badge</td><td>Field card on your field, every time you pay (not forced removals)</td><td class="price">3 coins</td></tr>
+<tr><td>Money Back</td><td>Field card on your field: get 1 coin back each time you pay (not forced removals)</td><td class="price">−1 back</td></tr>
+<tr><td>Bad Customer</td><td>Field card an opponent puts on your field, forced removals included</td><td class="price">7 coins</td></tr>
+<tr><td>Denied</td><td>Assist card: cancels someone's paid removal and they lose 3 coins (can't stop a forced removal)</td><td class="price">−3, no removal</td></tr>
+<tr><td>Lockdown</td><td>Field card on an opponent's field: no gators can be removed, except by forced removal</td><td class="price">blocked</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="example">
+<div class="example">
+<h2>Example turn</h2>
+<p>Sam starts the turn with <span class="coins">9 coins</span> and 3 gators.</p>
+<ol>
+<li><b>Coin check:</b> 9 is 8 or more, so Sam must pay. Sam pays <span class="coins">5</span> and removes a gator. (4 coins, 2 gators)</li>
+<li><b>Draw and collect:</b> Sam draws a card and takes a coin. (5 coins)</li>
+<li><b>Action 1:</b> Sam plays <b>Animal Control</b> and removes another gator. (1 gator left)</li>
+<li><b>Action 2:</b> Sam has 5 coins, but already paid this turn, so can't pay again. Sam collects a coin instead. (6 coins)</li>
+<li><b>End:</b> Sam didn't draw a Disaster, so the turn ends. One gator to go!</li>
+</ol>
+</div>
+</section>
+
+<section id="faq">
+<h2>Quick questions</h2>
+<div class="faq">
+<details><summary>Can I remove more than one gator in a turn?</summary><p>Yes. Pay for one (once per turn) and remove as many more as you have cards and actions for.</p></details>
+<details><summary>Does paying for removal use an action?</summary><p>No, paying is free. Only playing cards and collecting a coin use actions. If you pay using a Coupon, the Coupon is your 1 action.</p></details>
+<details><summary>Can Nope stop a Disaster?</summary><p>No. Nope cancels field, plus/minus and assist cards. Use Negate Disaster against disasters.</p></details>
+<details><summary>Can a gator get past my Tall Fence?</summary><p>A Gatorbot can: it ignores fences, Kiddie Pool and other entry limits.</p></details>
+<details><summary>When does Forced removal happen?</summary><p>At the very start of your turn, before you draw a card or collect your coin, if you have 8 or more coins. Nothing can stop it, not even Lockdown. It costs 5 coins, or 7 if you have Bad Customer on your field. Animal Control Badge and Money Back don't apply to it.</p></details>
+<details><summary>How many cards can I hold?</summary><p>Up to 7 at the end of your turn. If you have more, discard until you're down to 7. During your turn you can go over.</p></details>
+<details><summary>What happens when the deck runs out?</summary><p>Shuffle the discard pile and use it as the new deck.</p></details>
+<details><summary>Who goes first?</summary><p>Anyone. Pick a player, then go around the table.</p></details>
+</div>
+</section>
+
+<section class="cheat" id="cheat">
+<h2>Cheat sheet</h2>
+<ul>
+<li><b>Win:</b> clear every gator from your pool.</li>
+<li><b>Players:</b> 2–5, anyone goes first.</li>
+<li><b>Start:</b> 5 cards, 4 gators, 3 coins.</li>
+<li><b>8+ coins at turn start:</b> forced paid removal. Nothing stops it.</li>
+<li><b>Each turn:</b> draw 1, collect 1 coin.</li>
+<li><b>2 actions:</b> play a card or take 1 coin.</li>
+<li><b>Pay 5 coins:</b> remove 1 gator, once per turn, no action.</li>
+<li><b>Drew a Disaster?</b> Draw 1 extra at end of turn.</li>
+<li><b>Hand limit:</b> 7 cards at the end of your turn.</li>
+<li><b>Deck empty?</b> Shuffle the discard pile into a new deck.</li>
+<li><b>Nope</b> stops anything except Disasters.</li>
+</ul>
+</section>
+
+</main>
+
+</body>
+</html>
