@@ -364,6 +364,7 @@ button{font:inherit; cursor:pointer}
 .log li{padding:3px 8px; border-radius:8px; background:rgba(0,0,0,0.18); overflow-wrap:anywhere}
 .log li.new{background:rgba(242,199,68,0.18)}
 .log .lg-dis{color:#FF9A3C; font-weight:800}
+.log .lg-block{color:#FF5A4A; font-weight:800}
 .log .lg-coin{color:var(--gold); font-weight:700}
 .log .lg-gator{color:#7FD87A; font-weight:700}
 .me{display:flex; flex-direction:column; gap:12px}
@@ -2400,9 +2401,11 @@ function personHTML(u) { return `<img class="avatar" alt="" src="${esc(avatars[u
 // Game log colors: disaster cards orange and bold, "coin(s)" gold, "gator(s)" green. Player names are filled in after, so they are never colored.
 const RX_ESC = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const DIS_RX = new RegExp('(' + ['DISASTER', ...CARDS.filter(c => c.category === 'disaster').map(c => esc(c.name)).sort((a, b) => b.length - a.length)].map(RX_ESC).join('|') + ')', 'g');
+const BLOCK_RX = /\b(NOPE|Nope|DENIED|Denied)\b/g;   // Nope and Denied cards: red
 function paintLog(s) {
   return s.split(DIS_RX).map((part, i) => i % 2 ? `<b class="lg-dis">${part}</b>`
-    : part.replace(/\b(coins?|gators?)\b/g, w => `<span class="${w[0] === 'c' ? 'lg-coin' : 'lg-gator'}">${w}</span>`)).join('');
+    : part.replace(BLOCK_RX, w => `<b class="lg-block">${w}</b>`)
+          .replace(/\b(coins?|gators?)\b/g, w => `<span class="${w[0] === 'c' ? 'lg-coin' : 'lg-gator'}">${w}</span>`)).join('');
 }
 function logText(text) { return esc(text).split(/(@[^@]+@)/).map(p => /^@[^@]+@$/.test(p) ? esc((names[p.slice(1, -1)] || 'Player') + (p.slice(1, -1) === myId ? ' (you)' : '')) : paintLog(p)).join(''); }
 function view() { return L || S; }
