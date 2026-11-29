@@ -6,7 +6,13 @@
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
-<!-- Room-code multiplayer for the web version (web/play.html). Built in by tools/build-cards.ps1.
+<style>
+.homebtn{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; width:max-content; flex:none; padding:5px 12px; border-radius:999px; border:1px solid rgba(255,246,214,0.35); background:rgba(0,0,0,0.25); color:#FFF6D6; font-family:'Fredoka','Trebuchet MS',sans-serif; font-weight:600; font-size:14px; line-height:1.2; text-decoration:none}
+.homebtn:hover{border-color:#F2C744; color:#F2C744}
+.homebtn:focus-visible{outline:3px solid #F2C744; outline-offset:2px}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.hero-in > .homebtn{margin-bottom:14px}
+</style><!-- Room-code multiplayer for the web version (web/play.html). Built in by tools/build-cards.ps1.
      The host's browser keeps the game data and relays every change to the other players over PeerJS (WebRTC).
      It gives the game page the same db/user calls the claude.ai version uses. -->
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -74,6 +80,7 @@ function screen(resolve) {
   const saved = JSON.parse(localStorage.getItem('lg-host') || 'null');
   const el = document.createElement('div'); el.className = 'net';
   el.innerHTML = `<div class="net-card" role="dialog" aria-labelledby="net-title">
+    <a class="homebtn" href="./" aria-label="Back to the Lator Gator home page">&larr; Home</a>
     <h1 id="net-title">Lator Gator</h1>
     <p class="net-hint" style="margin:0">Play online with 2 to 5 friends. No accounts needed: one person hosts, everyone else joins with the room code.</p>
     <label for="net-name">Your name<input id="net-name" maxlength="20" autocomplete="nickname"></label>
@@ -235,11 +242,14 @@ button{font:inherit; cursor:pointer}
   body.ingame #main{flex:1 1 0; min-height:0; display:flex; flex-direction:column}
   body.ingame #main > *{flex:none}
   body.ingame #main > .game{flex:1 1 0; min-height:0}
-  .game{display:grid; grid-template-columns:minmax(0, 1fr) 260px; grid-template-rows:auto minmax(0, 1fr) auto; grid-template-areas:"top top" "table log" "hand hand"; gap:8px}
+  .game{display:grid; grid-template-columns:minmax(0, 1fr) 280px; grid-template-rows:auto minmax(0, 1fr) auto; grid-template-areas:"top top" "table log" "hand hand"; gap:8px}
+  .game.side-min{grid-template-columns:minmax(0, 1fr) auto}
+  .g-side{grid-area:log; min-height:0; display:flex; flex-direction:column; gap:8px}
+  .g-side .side-panel{flex:1 1 0; min-height:0; padding:10px}
+  .g-side .side-panel.closed{flex:none; padding:6px 10px}
+  .g-side .chatlist, .g-side .log{flex:1; max-height:none; min-height:0}
   .g-top{grid-area:top; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
   .g-table{grid-area:table; min-height:0; overflow:auto; border-radius:24px}
-  .g-log{grid-area:log; min-height:0; display:flex; flex-direction:column; padding:10px}
-  .g-log .log{flex:1; max-height:none; min-height:0}
   .g-hand{grid-area:hand; padding:8px 12px}
   .g-hand .handhead{margin-bottom:2px; font-size:15px}
   .g-hand .hand{padding:4px 2px 6px; gap:8px}
@@ -385,6 +395,25 @@ button{font:inherit; cursor:pointer}
 .log{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; max-height:264px; overflow-y:auto; font-size:14px; min-width:0}
 .log li{padding:3px 8px; border-radius:8px; background:rgba(0,0,0,0.18); overflow-wrap:anywhere}
 .log li.new{background:rgba(242,199,68,0.18)}
+/* Chat and game log panels: each can be hidden (remembered per player) */
+.side-panel{display:flex; flex-direction:column; gap:6px}
+.side-panel.closed > :not(.phead){display:none}
+.phead{display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:16px}
+.ptoggle{margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:2px 10px; font-family:var(--display); font-size:13px; font-weight:600}
+.ptoggle:hover{color:var(--cream); border-color:var(--cream)}
+.ptoggle:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.chatbadge{background:var(--danger); color:#fff; border-radius:999px; font-size:12px; font-weight:700; padding:1px 7px}
+.chatbadge:empty{display:none}
+.chatlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; max-height:220px; overflow-y:auto; font-size:14px; min-width:0}
+.chatlist li{padding:4px 8px; border-radius:8px; background:rgba(0,0,0,0.18); overflow-wrap:anywhere}
+.chatlist li.mine{background:rgba(127,216,122,0.12)}
+.chatlist .cn{font-weight:800; color:var(--c, var(--gold)); margin-right:4px}
+.chatlist .empty{background:none; color:var(--muted); font-style:italic}
+.chatform{display:flex; gap:6px; margin:0}
+.chatform input{flex:1; min-width:0; font:inherit; font-size:14px; padding:7px 10px; border-radius:10px; border:1px solid var(--line); background:#0E2A1B; color:var(--cream)}
+.chatform input:focus{outline:2px solid var(--gold); outline-offset:1px}
+.chatform .btn{padding:6px 12px; font-size:14px}
+.lobbychat{max-width:620px; margin-top:14px}
 .log .lg-dis{color:#FF9A3C; font-weight:800}
 .log .lg-block{color:#FF5A4A; font-weight:800}
 .log .lg-coin{color:var(--gold); font-weight:700}
@@ -649,7 +678,7 @@ button{font:inherit; cursor:pointer}
 </svg>
 
 <div class="app">
-<header class="bar"><h1>Lator Gator</h1><div class="status" id="status">Connecting…</div></header>
+<header class="bar"><div class="brand"><a class="homebtn" href="./" aria-label="Back to the Lator Gator home page">&larr; Home</a><h1>Lator Gator</h1></div><div class="status" id="status">Connecting…</div></header>
 <main id="main"><div class="panel note">Loading the table…</div></main>
 </div>
 <div id="tpl" aria-hidden="true"><div class="card" data-slug="draw-2" style="--card:#256B45">
@@ -2019,6 +2048,7 @@ async function boot() {
   const loading = setTimeout(() => setStatus('Still connecting to the table…'), 10000);
   stateRef.onSnapshot(snap => { clearTimeout(loading); onState(snap); }, e => { clearTimeout(loading); setStatus('Lost connection to the table (' + e.code + '). Reload to reconnect.'); });
   seatsCol.onSnapshot(q => { seatsDocs = {}; q.docs.forEach(d => { if (d.exists) seatsDocs[d.id] = d.data(); }); render(); }, () => {});
+  db.collection('tables/main/chat').onSnapshot(q => { const next = {}; q.docs.forEach(d => { if (d.exists) next[d.id] = d.data(); }); if (chatDocs[myId] && !next[myId]) next[myId] = chatDocs[myId]; chatDocs = next; onChat(); }, () => {});
   intentsCol.onSnapshot(q => { q.docs.forEach(d => { if (d.exists) intents[d.id] = d.data(); }); if (L && processIntents()) afterChange(); }, () => {});
   if (myId && canWrite) { renewLease(); setInterval(renewLease, 8000); }
   setInterval(tick, 500);
@@ -2513,9 +2543,68 @@ function render() {
   const st = view();
   if (!db || !loaded) return;
   if (!st) { setStatus('No game yet'); renderEmpty(); return; }
-  const ids = [st.host].concat(st.seats || [], Object.keys(seatsDocs)); resolveNames(ids);
-  if (st.status === 'lobby') return renderLobby(st);
-  renderTable(st);
+  const ids = [st.host].concat(st.seats || [], Object.keys(seatsDocs), Object.keys(chatDocs)); resolveNames(ids);
+  const keep = saveChatUI();
+  if (st.status === 'lobby') renderLobby(st); else renderTable(st);
+  restoreChatUI(keep);
+}
+
+// ===========================================================================
+// Chat: each player keeps their own last 20 messages in tables/main/chat/<uid>, so nobody overwrites anyone else.
+// Chat and game log panels can each be hidden; the choice is remembered in this browser only.
+// ===========================================================================
+let chatDocs = {}, chatDraft = '', chatSeen = 0;
+const panels = (() => { try { return Object.assign({ chat: true, log: true }, JSON.parse(localStorage.getItem('lg-panels') || '{}')); } catch (e) { return { chat: true, log: true }; } })();
+try { chatSeen = +localStorage.getItem('lg-chat-seen') || 0; } catch (e) {}
+const savePanels = () => { try { localStorage.setItem('lg-panels', JSON.stringify(panels)); } catch (e) {} };
+const CHAT_COLORS = ['#F2C744', '#7FD87A', '#5BB8E8', '#FF9A3C', '#FF8FB8', '#C9A8FF'];
+const chatColor = u => { let h = 0; for (const ch of String(u)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CHAT_COLORS[h % CHAT_COLORS.length]; };
+function chatMessages() {
+  const all = [];
+  for (const u in chatDocs) ((chatDocs[u] && chatDocs[u].msgs) || []).forEach(m => { if (m && m.text) all.push({ u, t: +m.t || 0, text: String(m.text) }); });
+  return all.sort((a, b) => a.t - b.t).slice(-60);
+}
+function chatUnread() { return chatMessages().filter(m => m.u !== myId && m.t > chatSeen).length; }
+function markChatSeen() { const ms = chatMessages(); const last = ms.length ? ms[ms.length - 1].t : 0; if (last > chatSeen) { chatSeen = last; try { localStorage.setItem('lg-chat-seen', String(last)); } catch (e) {} } }
+function chatPanelHTML(extra) {
+  const open = panels.chat, unread = open ? 0 : chatUnread();
+  return `<section class="panel side-panel ${extra || ''} ${open ? '' : 'closed'}" aria-label="Chat">
+    <div class="phead"><b>Chat</b><span class="chatbadge" id="chatbadge" aria-label="${unread} unread">${unread || ''}</span><button class="ptoggle" data-panel="chat" aria-expanded="${open}">${open ? 'Hide' : 'Show'}</button></div>
+    <ol class="chatlist" id="chatlist" aria-live="polite"></ol>
+    ${canWrite && myId ? `<form class="chatform" id="chatform" autocomplete="off"><input id="chatin" maxlength="200" placeholder="Say something…" aria-label="Chat message"><button class="btn" type="submit">Send</button></form>` : '<p class="note" style="margin:0">Only players can chat.</p>'}
+  </section>`;
+}
+function logPanelHTML(logHTML) {
+  const open = panels.log;
+  return `<section class="panel side-panel ${open ? '' : 'closed'}" aria-label="Game log">
+    <div class="phead"><b>Game log</b><button class="ptoggle" data-panel="log" aria-expanded="${open}">${open ? 'Hide' : 'Show'}</button></div>
+    <ol class="log" id="log" aria-live="polite">${logHTML}</ol></section>`;
+}
+function fillChat(scrollToEnd) {
+  const box = $('chatlist'); if (!box) return;
+  const ms = chatMessages(), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+  box.innerHTML = ms.length ? ms.map(m => `<li class="${m.u === myId ? 'mine' : ''}" title="${esc(new Date(m.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }))}"><span class="cn" style="--c:${chatColor(m.u)}">${esc(nm(m.u))}:</span>${esc(m.text)}</li>`).join('')
+    : '<li class="empty">No messages yet. Say hi!</li>';
+  if (scrollToEnd || atEnd) box.scrollTop = box.scrollHeight;
+  if (panels.chat) markChatSeen();
+  const b = $('chatbadge'); if (b) { const n = panels.chat ? 0 : chatUnread(); b.textContent = n || ''; b.setAttribute('aria-label', n + ' unread'); }
+}
+function onChat() { resolveNames(Object.keys(chatDocs)); fillChat(false); }
+async function sendChat(text) {
+  text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (!text || !canWrite || !myId) return false;
+  const msgs = (((chatDocs[myId] && chatDocs[myId].msgs) || []).concat([{ t: Date.now(), text }])).slice(-20);
+  chatDocs[myId] = { msgs }; fillChat(true);
+  try { await db.collection('tables/main/chat').doc(myId).set({ msgs }); return true; } catch (e) { toast('Could not send (' + (e.code || 'error') + ')'); return false; }
+}
+// Keep what you're typing (and the cursor) when the table redraws after someone's move
+function saveChatUI() { const ci = $('chatin'), cl = $('chatlist'); if (ci) chatDraft = ci.value; return { focus: !!ci && document.activeElement === ci, s: ci ? ci.selectionStart : 0, e: ci ? ci.selectionEnd : 0, scroll: cl ? cl.scrollTop : null, atEnd: cl ? cl.scrollHeight - cl.scrollTop - cl.clientHeight < 30 : true }; }
+function restoreChatUI(k) {
+  const ci = $('chatin'), cl = $('chatlist');
+  if (cl) { fillChat(false); cl.scrollTop = (k && !k.atEnd && k.scroll !== null) ? k.scroll : cl.scrollHeight; }
+  if (ci) { ci.value = chatDraft; if (k && k.focus) { ci.focus(); try { ci.setSelectionRange(k.s, k.e); } catch (e) {} } }
+  const f = $('chatform'); if (f) f.onsubmit = async ev => { ev.preventDefault(); const v = $('chatin').value; if (!v.trim()) return; chatDraft = ''; $('chatin').value = ''; await sendChat(v); };
+  document.querySelectorAll('.ptoggle[data-panel]').forEach(b => b.onclick = () => { const p = b.dataset.panel; panels[p] = !panels[p]; savePanels(); render(); const nb = document.querySelector(`.ptoggle[data-panel="${p}"]`); if (nb) nb.focus(); });
 }
 function renderEmpty() {
   document.body.classList.remove('ingame');
@@ -2535,7 +2624,7 @@ function renderLobby(st) {
   <p class="note" style="margin:0">Send your friends the invite link. Everyone presses Join, then ${isHost ? 'you press' : 'the host presses'} Start. Turn order is random.</p>
   <div class="seats">${ps.map(u => `<div class="seat">${personHTML(u)}${u === st.host ? '<span class="tag">Host</span>' : ''}</div>`).join('') || '<span class="note">Nobody has joined yet.</span>'}</div>
   <div class="actions">${canWrite ? (joined ? '<button class="btn ghost" id="leave">Leave</button>' : '<button class="btn gold" id="join">Join the game</button>') : '<span class="note">Ask the owner to invite you as an Editor to play.</span>'}
-  ${isHost ? `<button class="btn gold" id="start" ${ps.length >= 2 && ps.length <= 5 ? '' : 'disabled'}>Start game (${ps.length} players)</button><button class="btn ghost" id="reset">Cancel table</button>` : ''}</div></div>`;
+  ${isHost ? `<button class="btn gold" id="start" ${ps.length >= 2 && ps.length <= 5 ? '' : 'disabled'}>Start game (${ps.length} players)</button><button class="btn ghost" id="reset">Cancel table</button>` : ''}</div></div>${chatPanelHTML('lobbychat')}`;
   const j = $('join'); if (j) j.onclick = () => joinTable(true);
   const lv = $('leave'); if (lv) lv.onclick = () => joinTable(false);
   const s = $('start'); if (s) s.onclick = startGame;
@@ -2584,7 +2673,7 @@ function renderTable(st) {
     <span class="scount">${GATOR_ICON}<b>${st.players[u].gators}</b></span>${st.players[u].gators === fewest && !over ? '<span class="tag">Closest to winning</span>' : ''}</div>`).join('')}${!over && canWrite && st.host === myId ? '<button class="btn ghost endgame" id="endgame" title="End this game for everyone and go back to the lobby">End game</button>' : ''}</div>`;
   // One-screen layout: scoreboard on top, table on the left, log on the right, your hand along the bottom.
   document.body.classList.add('ingame');
-  $('main').innerHTML = `<div class="game"><div class="g-top">${over ? `<div class="overbar"><span class="winner">${esc(nm(st.winner))} ${st.winner === myId ? 'win' : 'wins'}!</span>${canWrite ? '<button class="btn gold" id="again">Return to lobby</button>' : ''}<button class="btn ghost" id="vshow">Show results</button></div>` : ''}
+  $('main').innerHTML = `<div class="game ${!panels.chat && !panels.log ? 'side-min' : ''}"><div class="g-top">${over ? `<div class="overbar"><span class="winner">${esc(nm(st.winner))} ${st.winner === myId ? 'win' : 'wins'}!</span>${canWrite ? '<button class="btn gold" id="again">Return to lobby</button>' : ''}<button class="btn ghost" id="vshow">Show results</button></div>` : ''}
     ${score}</div>
     <div class="g-table"><div class="table">
       ${oppIds.map((u, i) => seat(u, areas[i])).join('')}
@@ -2597,7 +2686,7 @@ function renderTable(st) {
         ${st.last ? `<div class="pilebox"><div class="lastcard" id="last" data-hover="${esc(st.last.slug)}" tabindex="0" aria-label="Last card played: ${esc(NAME(st.last.slug))}"></div>Last: ${esc(nm(st.last.by))}</div>` : ''}
       </div></div>
     </div></div>
-    <section class="panel g-log"><div class="handhead"><b>Game log</b></div><ol class="log" id="log" aria-live="polite">${logHTML}</ol></section>
+    <div class="g-side">${chatPanelHTML()}${logPanelHTML(logHTML)}</div>
     ${mine ? `<section class="panel handpanel g-hand"><div class="mybar">${meHTML}<div class="handwrap"><div class="handhead"><b>Your hand</b> <span class="note">Only you can see these. Click one to play it.</span></div><div class="hand" id="hand"></div></div></div></section>` : ''}
     </div>`;
   lastLogN = newest;
@@ -2862,6 +2951,12 @@ render();
 boot().catch(e => { console.error(e); showMessage('Something went wrong loading the game. Reload the page to try again.'); });
 })();
 </script>
-
+<script>
+// Leaving mid-game drops you from the table (and stops the game if you're hosting), so ask first.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.homebtn');
+  if (a && document.body.classList.contains('ingame') && !confirm('Leave the game and go back to the home page?\n\nIf you are hosting, the game stops for everyone until you come back and press Resume hosting.')) e.preventDefault();
+});
+</script>
 </body>
 </html>
