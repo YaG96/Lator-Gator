@@ -2637,12 +2637,14 @@ function renderOverlay(st) {
   if (p && p.kind === 'choose' && st.status === 'playing' && ((p.for === myId) || (p.choice === 'tsunami' && p.waiting.includes(myId)))) return renderChoice(st, p, ov);
   if (p && p.kind === 'react' && st.status === 'playing' && p.eligible.includes(myId) && !p.responded.includes(myId)) renderReaction(st, p, ov);
   else if (p && st.status === 'playing') renderWaiting(st, p, ov);
+  // The moment a game ends, every player sees the victory screen: close any card or menu they had open.
+  if (st.status === 'over' && st.winner && victorySeen !== st.gameId) { victorySeen = st.gameId; modalState = null; hideHover(); }
   if (st.status === 'over' && st.winner && victoryClosed !== st.gameId && !modalState) renderVictory(gameSummary(st), ov, st);
   if (modalState) renderModal(st, ov);
 }
 
 // Victory screen: shown to everyone when someone clears their pool, with confetti once per game.
-let victoryClosed = null, confettiFor = null;
+let victoryClosed = null, confettiFor = null, victorySeen = null;
 function renderVictory(g, ov, st) {
   // g: game summary { gameId, winner, seats, gators, turnNo }; st: the current table (over, or the lobby after it)
   const w = g.winner, won = w === myId, round = Math.max(1, Math.ceil(g.turnNo / g.seats.length));
