@@ -320,6 +320,8 @@ button{font:inherit; cursor:pointer}
 #hovercard .card{transform:scale(0.4); transform-origin:0 0}
 .dtop{width:76px; height:106px; border-radius:9px; overflow:hidden; padding:0; border:3px solid var(--cream); background:none; cursor:zoom-in; box-shadow:0 4px 0 rgba(0,0,0,0.3)}
 .dtop .card{transform:scale(0.1206); transform-origin:0 0}
+.lastcard[data-hover]{cursor:zoom-in; border-radius:10px; overflow:hidden}
+.lastcard:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
 .dtop:focus-visible, .dmini:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
 .dgroup{display:flex; flex-direction:column; gap:8px; font-family:var(--display)}
 .dmini{position:relative; cursor:zoom-in}
@@ -2500,10 +2502,10 @@ function renderTable(st) {
       <div class="center" style="grid-area:center"><div class="pile">
         <div class="pilebox"><div class="back">${st.deck.length}</div>Deck</div>
         <div class="pilebox">${st.discard.length
-          ? `<button class="dtop" id="discardBtn" data-top="${esc(st.discard[st.discard.length - 1])}" aria-label="Discard pile, ${st.discard.length} cards. Top card: ${esc(NAME(st.discard[st.discard.length - 1]))}. Look through it." title="Look through the discard pile"></button>`
+          ? `<button class="dtop" id="discardBtn" data-top="${esc(st.discard[st.discard.length - 1])}" data-hover="${esc(st.discard[st.discard.length - 1])}" aria-label="Discard pile, ${st.discard.length} cards. Top card: ${esc(NAME(st.discard[st.discard.length - 1]))}. Look through it." title="Look through the discard pile"></button>`
           : '<div class="back" style="background:linear-gradient(160deg,#6E5A3A,#3E3020)">0</div>'}Discard (${st.discard.length})</div>
         <div class="pilebox"><div class="back" style="background:linear-gradient(160deg,#4CAF50,#2F6B3A)">${st.supply}</div>Gator pile</div>
-        ${st.last ? `<div class="pilebox"><div class="lastcard" id="last"></div>Last: ${esc(nm(st.last.by))}</div>` : ''}
+        ${st.last ? `<div class="pilebox"><div class="lastcard" id="last" data-hover="${esc(st.last.slug)}" tabindex="0" aria-label="Last card played: ${esc(NAME(st.last.slug))}"></div>Last: ${esc(nm(st.last.by))}</div>` : ''}
       </div></div>
     </div></div>
     <section class="panel g-log"><div class="handhead"><b>Game log</b></div><ol class="log" id="log" aria-live="polite">${logHTML}</ol></section>
@@ -2517,7 +2519,7 @@ function renderTable(st) {
   if (mine) {
     const hand = $('hand');
     mine.hand.forEach((slug, i) => {
-      const b = document.createElement('button'); b.className = 'hc'; b.setAttribute('aria-label', NAME(slug));
+      const b = document.createElement('button'); b.className = 'hc'; b.setAttribute('aria-label', NAME(slug)); b.dataset.hover = slug;
       if (myTurn && L && whyNot(myId, slug)) b.classList.add('dim');
       b.appendChild(cardNode(slug)); b.onclick = () => openCard(slug); hand.appendChild(b);
     });
@@ -2673,21 +2675,31 @@ function updateCountdowns() {
 // Uses pointer movement rather than enter/leave events, because the table is redrawn on every move.
 const hover = document.createElement('div'); hover.id = 'hovercard'; hover.setAttribute('aria-hidden', 'true'); document.body.appendChild(hover);
 let hoverSlug = null;
+const HOVER_SEL = '.fcard[data-mini], [data-hover]';
 function showHover(el) {
-  const slug = el.dataset.mini;
+  const slug = el.dataset.hover || el.dataset.mini;
+  if (!slug) return hideHover();
   if (hoverSlug !== slug) { hover.innerHTML = ''; hover.appendChild(cardNode(slug)); hoverSlug = slug; }
   const r = el.getBoundingClientRect(), W = 252, H = 352, pad = 12;
-  let x = r.right + pad; if (x + W > innerWidth - 8) x = r.left - W - pad; if (x < 8) x = Math.max(8, Math.min(innerWidth - W - 8, r.left));
-  let y = r.top + r.height / 2 - H / 2; y = Math.max(8, Math.min(innerHeight - H - 8, y));
+  let x, y;
+  if (el.closest('.hand') && r.top - H - pad >= 8) {
+    // Cards in your hand: show the preview just above the card.
+    x = r.left + r.width / 2 - W / 2; y = r.top - H - pad;
+  } else {
+    // Table cards: beside the card, on whichever side has room.
+    x = r.right + pad; if (x + W > innerWidth - 8) x = r.left - W - pad;
+    y = r.top + r.height / 2 - H / 2;
+  }
+  x = Math.max(8, Math.min(innerWidth - W - 8, x)); y = Math.max(8, Math.min(innerHeight - H - 8, y));
   hover.style.left = x + 'px'; hover.style.top = y + 'px'; hover.style.display = 'block';
 }
 function hideHover() { if (hoverSlug !== null) { hover.style.display = 'none'; hover.innerHTML = ''; hoverSlug = null; } }
 document.addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse') return;
-  const el = e.target.closest && e.target.closest('.fcard[data-mini]');
+  const el = e.target.closest && e.target.closest(HOVER_SEL);
   if (el && !document.querySelector('.modal')) showHover(el); else hideHover();
 });
-document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('.fcard[data-mini]'); if (el) showHover(el); else hideHover(); });
+document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest(HOVER_SEL); if (el && !document.querySelector('.modal')) showHover(el); else hideHover(); });
 document.addEventListener('focusout', () => hideHover());
 document.addEventListener('pointerdown', () => hideHover());
 window.addEventListener('scroll', () => hideHover(), { passive: true });
