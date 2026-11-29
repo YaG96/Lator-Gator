@@ -193,7 +193,7 @@ window.LG_PLATFORM = () => new Promise(resolve => {
   --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif;
   color-scheme:dark;
 }
-body{background:radial-gradient(ellipse at 50% 40%, var(--felt), var(--felt-dark) 75%) fixed, var(--felt-dark); color:var(--cream); font-family:var(--body); font-size:15px; min-height:100vh}
+body{background:radial-gradient(ellipse at 50% 40%, var(--felt), var(--felt-dark) 75%) fixed, var(--felt-dark); color:var(--cream); font-family:var(--body); font-size:15px; min-height:100vh; margin:0}
 button{font:inherit; cursor:pointer}
 .app{max-width:1280px; margin:0 auto; padding-block:14px 40px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); display:flex; flex-direction:column; gap:14px}
 .bar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
@@ -229,7 +229,7 @@ button{font:inherit; cursor:pointer}
 .chips{display:flex; flex-wrap:wrap; gap:5px}
 /* One-screen game layout (desktop and tablets): nothing scrolls the page; the log and hand scroll inside their own boxes */
 @media (min-width: 761px){
-  body.ingame{overflow:hidden}
+  html:has(body.ingame), body.ingame{overflow:hidden; overscroll-behavior:none}
   body.ingame .app{height:100vh; height:100dvh; box-sizing:border-box; padding-block:8px 8px; gap:8px; max-width:none}
   body.ingame .bar h1{font-size:20px}
   body.ingame #main{flex:1; min-height:0}
@@ -383,7 +383,8 @@ button{font:inherit; cursor:pointer}
 .sheet{background:#173A27; border:1px solid var(--line); border-radius:20px; padding:20px; max-width:860px; width:100%; max-height:100%; overflow-y:auto; display:flex; flex-direction:column; gap:14px}
 .sheet h2{margin:0; font-family:var(--display); font-size:22px}
 .preview{display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start}
-.preview > div{display:flex; flex-direction:column; gap:12px; min-width:0; flex:1 1 220px}
+.preview > div:not(.big){display:flex; flex-direction:column; gap:12px; min-width:0; flex:1 1 220px}
+.preview > .big{flex:none}
 .options{display:flex; flex-wrap:wrap; gap:10px}
 .reason{color:#FFC9B8; font-weight:700}
 .banner{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom, 0px)); z-index:25; width:min(640px, calc(100% - 32px)); background:#2A1A10; border:2px solid var(--gold); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 12px 30px rgba(0,0,0,0.5)}
