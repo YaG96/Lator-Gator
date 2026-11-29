@@ -230,10 +230,12 @@ button{font:inherit; cursor:pointer}
 /* One-screen game layout (desktop and tablets): nothing scrolls the page; the log and hand scroll inside their own boxes */
 @media (min-width: 761px){
   html:has(body.ingame), body.ingame{overflow:hidden; overscroll-behavior:none}
-  body.ingame .app{height:100vh; height:100dvh; box-sizing:border-box; padding-block:8px 8px; gap:8px; max-width:none}
+  body.ingame .app{position:fixed; inset:0; height:auto; overflow:hidden; box-sizing:border-box; padding-block:8px 8px; gap:8px; max-width:none}
   body.ingame .bar h1{font-size:20px}
-  body.ingame #main{flex:1; min-height:0}
-  .game{height:100%; display:grid; grid-template-columns:minmax(0, 1fr) 260px; grid-template-rows:auto minmax(0, 1fr) auto; grid-template-areas:"top top" "table log" "hand hand"; gap:8px}
+  body.ingame #main{flex:1 1 0; min-height:0; display:flex; flex-direction:column}
+  body.ingame #main > *{flex:none}
+  body.ingame #main > .game{flex:1 1 0; min-height:0}
+  .game{display:grid; grid-template-columns:minmax(0, 1fr) 260px; grid-template-rows:auto minmax(0, 1fr) auto; grid-template-areas:"top top" "table log" "hand hand"; gap:8px}
   .g-top{grid-area:top; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
   .g-table{grid-area:table; min-height:0; overflow:auto; border-radius:24px}
   .g-log{grid-area:log; min-height:0; display:flex; flex-direction:column; padding:10px}
