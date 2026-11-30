@@ -363,6 +363,7 @@ button{font:inherit; cursor:pointer}
 .fcard{flex:none; width:63px; height:88px; border-radius:6px; overflow:hidden; padding:0; border:2px solid rgba(255,246,214,0.5); background:none; cursor:zoom-in; box-shadow:0 3px 8px rgba(0,0,0,0.4)}
 .fcard .card{transform:scale(0.1); transform-origin:0 0}
 .fcard.bad{border-color:var(--danger)}
+.fcard.off{opacity:0.4; filter:grayscale(0.8); border-style:dashed}
 .fcard:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
 .backs{display:inline-flex; align-items:center; gap:8px}
 .backs .cb{width:22px; height:31px; border-radius:4px; background:linear-gradient(160deg, #3B6E8A, #1F4C35); border:2px solid var(--cream); margin-left:-13px; transform:rotate(calc((var(--i) - 3) * 7deg)); box-shadow:0 2px 4px rgba(0,0,0,0.4)}
@@ -1431,7 +1432,8 @@ button{font:inherit; cursor:pointer}
 <div class="hdr"><div class="badge panel-shadow"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYyIDM0IDIxMiAzMDIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRmllbGQiPgogIDwhLS0gRmllbGQgaWNvbjogbWFwIHBpbiBtYXJrZWQgIkYiIG9uIGEgcm91bmQgYmFzZSwgYWxsIGNlbnRlcmVkIG9uIHggPSAxNjguIFJlY29sb3IgdmlhIHRoZSBzdHlsZSBibG9jay4gLS0+CiAgPHN0eWxlPgogICAgLmlua3tmaWxsOnZhcigtLWljb24taW5rLCMxNDQwMUYpOyBzdHJva2U6dmFyKC0taWNvbi1pbmssIzE0NDAxRil9CiAgICAuYmFzZXtmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC5tYXJre2ZpbGw6dmFyKC0taWNvbi1wYXBlciwjRkZGNkQ2KTsgc3Ryb2tlOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENil9CiAgPC9zdHlsZT4KICA8ZWxsaXBzZSBjbGFzcz0iYmFzZSIgY3g9IjE2OCIgY3k9IjMwMiIgcng9IjU4IiByeT0iMjgiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGNsYXNzPSJpbmsiIGQ9Ik0xNjggMzA4IEMxMzAgMjUyIDcwIDIwMCA3MCAxNDAgQzcwIDgyIDExNCA0MiAxNjggNDIgQzIyMiA0MiAyNjYgODIgMjY2IDE0MCBDMjY2IDIwMCAyMDYgMjUyIDE2OCAzMDggWiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggY2xhc3M9Im1hcmsiIGQ9Ik0xMzAgOTggSDIwNiBWMTI0IEgxNjAgVjEzNCBIMjAwIFYxNTggSDE2MCBWMTg0IEgxMzAgWiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" style="width: 44px; height: 44px">
 <div style="font-size: 11px; letter-spacing: 1px; font-weight: 700">FIELD</div></div><div class="name">Animal Control Badge</div></div>
 </div>
-<div class="box panel-shadow"><div class="fit"><div class="fx">Your gator removal service costs 3 coins.</div><div class="bar"></div><div class="rule">Play on your own field.</div><div class="flavor">“Official business.”</div></div></div>
+<div class="box panel-shadow"><div class="fit"><div class="fx">Your gator removal service costs 3 coins.</div><div class="bar"></div><div class="rule">Play on your own field.</div>
+<div class="rule">With Bad Customer, the one placed last wins.</div><div class="flavor">“Official business.”</div></div></div>
 <div class="foot"><span>Lator Gator</span><span>x1</span></div>
 </div>
 </div>
@@ -1640,7 +1642,8 @@ button{font:inherit; cursor:pointer}
 <div class="hdr"><div class="badge panel-shadow"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYyIDM0IDIxMiAzMDIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iRmllbGQiPgogIDwhLS0gRmllbGQgaWNvbjogbWFwIHBpbiBtYXJrZWQgIkYiIG9uIGEgcm91bmQgYmFzZSwgYWxsIGNlbnRlcmVkIG9uIHggPSAxNjguIFJlY29sb3IgdmlhIHRoZSBzdHlsZSBibG9jay4gLS0+CiAgPHN0eWxlPgogICAgLmlua3tmaWxsOnZhcigtLWljb24taW5rLCMxNDQwMUYpOyBzdHJva2U6dmFyKC0taWNvbi1pbmssIzE0NDAxRil9CiAgICAuYmFzZXtmaWxsOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENik7IHN0cm9rZTp2YXIoLS1pY29uLWluaywjMTQ0MDFGKX0KICAgIC5tYXJre2ZpbGw6dmFyKC0taWNvbi1wYXBlciwjRkZGNkQ2KTsgc3Ryb2tlOnZhcigtLWljb24tcGFwZXIsI0ZGRjZENil9CiAgPC9zdHlsZT4KICA8ZWxsaXBzZSBjbGFzcz0iYmFzZSIgY3g9IjE2OCIgY3k9IjMwMiIgcng9IjU4IiByeT0iMjgiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGNsYXNzPSJpbmsiIGQ9Ik0xNjggMzA4IEMxMzAgMjUyIDcwIDIwMCA3MCAxNDAgQzcwIDgyIDExNCA0MiAxNjggNDIgQzIyMiA0MiAyNjYgODIgMjY2IDE0MCBDMjY2IDIwMCAyMDYgMjUyIDE2OCAzMDggWiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggY2xhc3M9Im1hcmsiIGQ9Ik0xMzAgOTggSDIwNiBWMTI0IEgxNjAgVjEzNCBIMjAwIFYxNTggSDE2MCBWMTg0IEgxMzAgWiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" style="width: 44px; height: 44px">
 <div style="font-size: 11px; letter-spacing: 1px; font-weight: 700">FIELD</div></div><div class="name">Bad Customer</div></div>
 </div>
-<div class="box panel-shadow"><div class="fit"><div class="fx">Their gator removal service costs 7 coins.</div><div class="bar"></div><div class="rule">Play on an opponent's field.</div><div class="flavor">“We know what you did.”</div></div></div>
+<div class="box panel-shadow"><div class="fit"><div class="fx">Their gator removal service costs 7 coins.</div><div class="bar"></div><div class="rule">Play on an opponent's field.</div>
+<div class="rule">With Animal Control Badge, the one placed last wins.</div><div class="flavor">“We know what you did.”</div></div></div>
 <div class="foot"><span>Lator Gator</span><span>x1</span></div>
 </div>
 </div>
@@ -1659,6 +1662,7 @@ button{font:inherit; cursor:pointer}
 <div style="font-size: 11px; letter-spacing: 1px; font-weight: 700">FIELD</div></div><div class="name">Gatorbot</div></div>
 </div>
 <div class="box panel-shadow"><div class="fit"><div class="fx">Counts as a gator in another player's pool.</div><div class="bar"></div><div class="rule">Bypasses fences, Kiddie Pool, and so on.</div>
+<div class="rule">Can't be paid away or removed by gator cards: only field cards get rid of it.</div>
 <div class="rule">Play on an opponent's field.</div><div class="flavor">“Beep boop. Chomp.”</div></div></div>
 <div class="foot"><span>Lator Gator</span><span>x1</span></div>
 </div>
@@ -1928,7 +1932,7 @@ const REMOVE_SELF = ['animal-control', 'boom', 'gator-repellent', 'hippo-costume
 const MOVE_OUT = ['fake-zoo', 'gator-grub', 'fence-hole'];
 const PROTECT = ['tall-fence', 'electric-fence', 'hippo-statue'];
 const OWN_FIELD = ['animal-control-badge', 'hippo-statue', 'insurance', 'kiddie-pool', 'money-back', 'investments', 'tall-fence', 'electric-fence'];
-const OPP_FIELD = ['lockdown', 'bad-customer'];
+const OPP_FIELD = ['lockdown', 'bad-customer', 'gatorbot'];
 const ADD_DISASTERS = ['marsh-madness', 'swamped-swamp', 'gator-gathering', 'caiman-crisis', 'tornadogator'];
 const WINDOW_MS = 10000, PROMPT_MS = 30000;
 const TAB = 'tab-' + Math.random().toString(36).slice(2);
@@ -2122,11 +2126,21 @@ const T = u => '@' + u + '@';
 function log(text) { L.logN = (L.logN || 0) + 1; L.log.push({ n: L.logN, text }); if (L.log.length > 80) L.log.splice(0, L.log.length - 80); }
 function canEnter(u, bypass) { if (bypass) return true; if (PROTECT.some(s => hasF(u, s))) return false; if (hasF(u, 'kiddie-pool') && P(u).gators >= 3) return false; return true; }
 function canRemove(u) { return P(u).gators > 0 && !frozen() && !hasF(u, 'lockdown'); }
-function price(u, forced) { if (hasF(u, 'bad-customer')) return 7; if (forced) return 5; if (hasF(u, 'animal-control-badge')) return 3; return 5; }
+// Gatorbot sits on a field and counts as a gator in that pool. Paying and gator-removal cards can't touch it:
+// only field cards (Remove a Field, Field Steal, Swap a Field, Field Transfer) get rid of it.
+const botsOf = p => ((p && p.field) || []).filter(f => f.slug === 'gatorbot').length;
+const totalG = p => p.gators + botsOf(p);
+const cantLeave = u => (P(u).gators === 0 && botsOf(P(u)) ? 'Only a Gatorbot is left: get rid of it with a field card like Remove a Field.' : 'Your gators can\'t leave right now.');
+// Bad Customer and Animal Control Badge on the same field cancel out: whichever was placed last sets the price.
+// (A field is kept in the order cards were placed, so the later one has the higher index.)
+function priceCard(field) { let bc = -1, bd = -1; (field || []).forEach((f, i) => { if (f.slug === 'bad-customer') bc = i; if (f.slug === 'animal-control-badge') bd = i; }); return bc < 0 && bd < 0 ? null : bc > bd ? 'bad-customer' : 'animal-control-badge'; }
+function overridden(field, slug) { const w = priceCard(field); return (slug === 'bad-customer' || slug === 'animal-control-badge') && w && w !== slug; }
+function price(u, forced) { if (forced) return 7; const w = priceCard(P(u).field); if (w === 'bad-customer') return 7; if (w === 'animal-control-badge') return 3; return 5; }
+const couponPrice = u => (priceCard(P(u).field) === 'bad-customer' ? 7 : 3);
 function checkWin() {
   if (L.status !== 'playing') return true;
   const order = [turnUid(L), ...others(turnUid(L))];
-  for (const u of order) if (P(u).gators <= 0) { L.status = 'over'; L.winner = u; L.pending = null; L.queue = []; log(`${T(u)} cleared every gator and WINS!`); return true; }
+  for (const u of order) if (totalG(P(u)) <= 0) { L.status = 'over'; L.winner = u; L.pending = null; L.queue = []; log(`${T(u)} cleared every gator and WINS!`); return true; }
   return false;
 }
 function addGator(u, bypass, why) {
@@ -2311,7 +2325,7 @@ function needs(slug) {
   return 'none';
 }
 // Field Transfer: who can receive this field card (anyone but its owner, no Electric Fence, not already holding the same card)
-const ftTakers = (owner, f) => L.seats.filter(q => q !== owner && !hasF(q, 'electric-fence') && !hasF(q, f.slug));
+const ftTakers = (owner, f) => L.seats.filter(q => q !== owner && (f.slug === 'gatorbot' || !hasF(q, 'electric-fence')) && !hasF(q, f.slug));
 const ftMovable = () => { const out = []; L.seats.forEach(q => P(q).field.forEach((f, i) => { if (ftTakers(q, f).length) out.push({ owner: q, idx: i, f }); })); return out; };
 function playerTargets(u, slug, args) {
   if (slug === 'field-transfer') { const f = args && P(args.owner) && P(args.owner).field[args.idx]; return f ? ftTakers(args.owner, f) : []; }
@@ -2335,15 +2349,15 @@ function whyNot(u, slug) {
   const p = P(u), cat = CAT(slug);
   if (cat === 'disaster' || cat === 'gator') return 'This card can\'t be played from your hand.';
   if (slug === 'all-in') return '';   // All In can't be stopped: ignores Lockdown, Blizzard and every other restriction
-  if (REMOVE_SELF.includes(slug)) return canRemove(u) ? '' : 'Your gators can\'t leave right now.';
+  if (REMOVE_SELF.includes(slug)) return canRemove(u) ? '' : cantLeave(u);
   if (MOVE_OUT.includes(slug) || slug === 'bribery') {
-    if (!canRemove(u)) return 'Your gators can\'t leave right now.';
+    if (!canRemove(u)) return cantLeave(u);
     if (slug === 'bribery' && p.coins < 4) return 'You need 4 coins.';
     return playerTargets(u, slug).length ? '' : 'No player can take a gator right now.';
   }
   if (slug === 'swap-hand') return p.hand.length - 1 >= 2 ? '' : 'You need at least 2 other cards in your hand.';
   if (['bandit', 'help-pls', 'gold-bandit', 'force-adoption', 'lockdown', 'bad-customer'].includes(slug)) return playerTargets(u, slug).length ? '' : 'No player can be targeted right now.';
-  if (slug === 'coupon') { const cost = hasF(u, 'bad-customer') ? 7 : 3; if (L.t.paid) return 'You already used the removal service this turn.'; if (!canRemove(u)) return 'Your gators can\'t leave right now.'; return p.coins >= cost ? '' : `You need ${cost} coins.`; }
+  if (slug === 'coupon') { const cost = couponPrice(u); if (L.t.paid) return 'You already used the removal service this turn.'; if (!canRemove(u)) return cantLeave(u); return p.coins >= cost ? '' : `You need ${cost} coins.`; }
   if (OWN_FIELD.includes(slug)) {
     if (hasF(u, slug)) return 'It\'s already on your field.';
     if (slug !== 'electric-fence' && hasF(u, 'electric-fence')) return 'Electric Fence stops you having other field cards.';
@@ -2386,9 +2400,10 @@ function effect(s) {
     case 'bribery': if (p.coins >= 4 && canRemove(u) && canEnter(t, false)) { p.coins -= 4; P(t).coins += 4; log(`${T(u)} pays 4 coins to ${T(t)}.`); moveGator(u, t, 'Bribery'); } else log('The bribe falls through.'); break;
     case 'swap-pool': { const a = p.gators; p.gators = P(t).gators; P(t).gators = a; log(`${T(u)} and ${T(t)} swap pools.`); checkWin(); break; }
     case 'force-adoption': addGator(t, false, 'Force Adoption'); break;
-    case 'gatorbot': addGator(t, true, 'Gatorbot'); break;
+    case 'gatorbot': toField = t; log(`A Gatorbot rolls into ${T(t)}'s pool. It counts as a gator, and only field cards can get rid of it.`); break;
     case 'hippo-statue': if (canRemove(u)) removeGator(u, 'Hippo Statue scares one off'); toField = u; break;
-    case 'electric-fence': { const keep = []; p.field.forEach(f => L.discard.push(f.slug)); if (p.field.length) log(`Electric Fence destroys ${T(u)}'s other field cards.`); p.field = keep; toField = u; break; }
+    case 'electric-fence': { const keep = p.field.filter(f => f.slug === 'gatorbot'), gone = p.field.filter(f => f.slug !== 'gatorbot');   // fences can't stop a Gatorbot
+      gone.forEach(f => L.discard.push(f.slug)); if (gone.length) log(`Electric Fence destroys ${T(u)}'s other field cards.`); p.field = keep; toField = u; break; }
     case 'animal-control-badge': case 'insurance': case 'kiddie-pool': case 'money-back': case 'investments': case 'tall-fence': toField = u; break;
     case 'lockdown': case 'bad-customer': if (hasF(t, 'electric-fence')) { log(`${T(t)}'s Electric Fence blocks it.`); break; } toField = t; break;
     case 'draw-2': L.queue.unshift({ op: 'draw', u }, { op: 'draw', u }); break;
@@ -2408,7 +2423,7 @@ function effect(s) {
     case 'swap-hand': { const h = p.hand; p.hand = P(t).hand; P(t).hand = h; log(`${T(u)} and ${T(t)} swap hands.`); break; }
     case 'stimulus-check': p.coins += 2; log(`${T(u)} gets 2 coins.`); break;
     case 'gold-bandit': { const k = Math.min(2, P(t).coins); P(t).coins -= k; p.coins += k; log(`${T(u)} steals ${k} coin${k === 1 ? '' : 's'} from ${T(t)}.`); break; }
-    case 'coupon': { L.t.paid = true; L.queue.unshift({ op: 'paid', u, cost: hasF(u, 'bad-customer') ? 7 : 3, coupon: true }); break; }
+    case 'coupon': { L.t.paid = true; L.queue.unshift({ op: 'paid', u, cost: couponPrice(u), coupon: true }); break; }
     case 'field-steal': { const f = P(args.owner).field[args.idx]; if (f) { P(args.owner).field.splice(args.idx, 1); f.by = u; p.field.push(f); log(`${T(u)} steals ${NAME(f.slug)} from ${T(args.owner)}.`); } break; }
     case 'field-transfer': { const from = P(args.owner), f = from && from.field[args.idx];
       if (f && ftTakers(args.owner, f).includes(t)) { from.field.splice(args.idx, 1); P(t).field.push(f); log(`${T(u)} moves ${NAME(f.slug)} from ${T(args.owner)} to ${T(t)}.`); }
@@ -2417,7 +2432,11 @@ function effect(s) {
     case 'swap-a-field': { const a = p.field[args.myIdx], b = P(args.owner).field[args.idx]; if (a && b) { p.field[args.myIdx] = b; P(args.owner).field[args.idx] = a; log(`${T(u)} swaps ${NAME(a.slug)} for ${T(args.owner)}'s ${NAME(b.slug)}.`); } break; }
     case 'refresh': L.t.actions += 2; log(`${T(u)} gains 2 actions.`); break;
   }
-  if (toField) P(toField).field.push({ slug, by: u }); else L.discard.push(slug);
+  if (toField) {
+    P(toField).field.push({ slug, by: u });
+    const other = slug === 'bad-customer' ? 'animal-control-badge' : slug === 'animal-control-badge' ? 'bad-customer' : null;
+    if (other && hasF(toField, other)) log(`${NAME(slug)} overrides ${NAME(other)} on ${T(toField)}'s field: removal now costs ${price(toField, false)} coins.`);
+  } else L.discard.push(slug);
   checkWin();
 }
 
@@ -2427,7 +2446,7 @@ function payRemoval() {
   if (!L || L.pending || L.queue.length) return;
   const u = myId, cost = price(u, false);
   if (L.t.paid) return toast('You already used the removal service this turn.');
-  if (!canRemove(u)) return toast('Your gators can\'t leave right now.');
+  if (!canRemove(u)) return toast(cantLeave(u));
   if (P(u).coins < cost) return toast(`You need ${cost} coins.`);
   L.t.paid = true; log(`${T(u)} calls the gator removal service (${cost} coins).`);
   L.queue.push({ op: 'paid', u, cost, coupon: false }); afterChange();
@@ -2453,7 +2472,7 @@ async function joinTable(join) {
   try { await seatsCol.doc(myId).set({ joined: join, at: Date.now(), game: S.gameId }); } catch (e) { toast('Could not ' + (join ? 'join' : 'leave') + ' (' + (e.code || 'error') + ')'); }
 }
 // After a game: anyone can go back to the lobby. The first player reopens the table (keeping the results); later players just take a seat.
-function gameSummary(st) { return st && st.status === 'over' ? { gameId: st.gameId, winner: st.winner, seats: st.seats, gators: Object.fromEntries(st.seats.map(u => [u, st.players[u].gators])), turnNo: st.turnNo } : null; }
+function gameSummary(st) { return st && st.status === 'over' ? { gameId: st.gameId, winner: st.winner, seats: st.seats, gators: Object.fromEntries(st.seats.map(u => [u, totalG(st.players[u])])), turnNo: st.turnNo } : null; }
 async function returnToLobby() {
   if (!canWrite || !S) return;
   const sum = S.status === 'over' ? gameSummary(S) : S.lastGame;
@@ -2527,9 +2546,12 @@ function poolHTML(st, u, big) {
   const frozen = st.turnNo < (st.frozenUntil || 0);
   const fenced = p.field.some(f => PROTECT.includes(f.slug));
   // Big count badge on every pool, so nobody has to count heads.
-  const extra = `<g><circle cx="270" cy="4" r="24" fill="#FFF6D6" stroke="#0B2E17" stroke-width="4"/><text x="270" y="13" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="${n > 9 ? 22 : 27}" fill="#14401F">${n}</text></g>`;
-  const empty = n === 0 ? `<text x="150" y="74" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#FFF6D6" opacity="0.85">Empty!</text>` : '';
-  return `<div class="poolvis ${big ? 'poolbig' : ''}" role="img" aria-label="${n} gator${n === 1 ? '' : 's'} in the pool${frozen ? ', frozen' : ''}${fenced ? ', fenced' : ''}">
+  // A Gatorbot on this field shows in the pool as a grey robot gator head with an antenna, and counts in the badge.
+  const bots = botsOf(p), all = n + bots;
+  const botHeads = Array.from({ length: bots }, (_, i) => `<g transform="translate(${(n ? 214 : 150) - i * 56} 80)"><line x1="0" y1="-10" x2="0" y2="-30" stroke="#C9D3DC" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-32" r="6" fill="#FF5A4A" stroke="#7A1E12" stroke-width="2"/><use href="#k-peek" x="-31" y="-13" width="100" height="26" style="filter:url(#k-stone) brightness(1.6) contrast(1.2)"/></g>`).join('');
+  const extra = `<g><circle cx="270" cy="4" r="24" fill="#FFF6D6" stroke="#0B2E17" stroke-width="4"/><text x="270" y="13" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="${all > 9 ? 22 : 27}" fill="#14401F">${all}</text></g>${botHeads}`;
+  const empty = all === 0 ? `<text x="150" y="74" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#FFF6D6" opacity="0.85">Empty!</text>` : '';
+  return `<div class="poolvis ${big ? 'poolbig' : ''}" role="img" aria-label="${n} gator${n === 1 ? '' : 's'} in the pool${bots ? ` plus ${bots} Gatorbot` : ''}${frozen ? ', frozen' : ''}${fenced ? ', fenced' : ''}">
     <svg viewBox="0 -22 300 152" aria-hidden="true">
       ${fenced ? '<use href="#k-fence" x="6" y="-22" width="288" height="70" preserveAspectRatio="none"/>' : ''}
       <use href="#k-pool" width="300" height="130"/>
@@ -2639,7 +2661,8 @@ function renderTable(st) {
   setStatus(over ? 'Game over' : myTurn ? (L ? 'Your turn' : 'Your turn (open in another tab?)') : `${nm(cur)}'s turn`);
   // Everyone sees each player's pool, coins and field cards (face-up); hands show only as face-down backs.
   const fieldMinis = u => st.players[u].field.length
-    ? st.players[u].field.map(f => `<span class="fslot"><button class="fcard ${OPP_FIELD.includes(f.slug) ? 'bad' : ''}" data-view="${esc(f.slug)}" data-mini="${esc(f.slug)}" aria-label="${esc(NAME(f.slug))}${f.by && f.by !== u ? ', placed by ' + esc(nm(f.by)) : ''}" title="${esc(NAME(f.slug))}"></button></span>`).join('')
+    ? st.players[u].field.map(f => { const off = overridden(st.players[u].field, f.slug);
+      return `<span class="fslot"><button class="fcard ${OPP_FIELD.includes(f.slug) ? 'bad' : ''} ${off ? 'off' : ''}" data-view="${esc(f.slug)}" data-mini="${esc(f.slug)}" aria-label="${esc(NAME(f.slug))}${f.by && f.by !== u ? ', placed by ' + esc(nm(f.by)) : ''}${off ? ', overridden (no effect)' : ''}" title="${esc(NAME(f.slug))}${off ? ' (overridden: the card placed later wins)' : ''}"></button></span>`; }).join('')
     : '<span class="note">No field cards</span>';
   const backs = n => `<span class="backs" title="${n} card${n === 1 ? '' : 's'} in hand" aria-label="${n} card${n === 1 ? '' : 's'} in hand">${Array.from({ length: Math.min(n, 7) }, (_, i) => `<span class="cb" style="--i:${i}"></span>`).join('')}<b>${n}</b></span>`;
   const seat = (u, area) => { const p = st.players[u]; return `<div class="seatbox oppseat ${u === cur && !over ? 'turn' : ''}" style="grid-area:${area}">
@@ -2666,11 +2689,11 @@ function renderTable(st) {
         <button class="btn ghost" id="end" ${canAct ? '' : 'disabled'}>End turn</button></div>` : ''}</div>`;
   }
   // Scoreboard: everyone's gator count, fewest first.
-  const ranked = st.seats.slice().sort((a, b) => st.players[a].gators - st.players[b].gators);
-  const fewest = st.players[ranked[0]].gators;
+  const ranked = st.seats.slice().sort((a, b) => totalG(st.players[a]) - totalG(st.players[b]));
+  const fewest = totalG(st.players[ranked[0]]);
   const score = `<div class="score" aria-label="Gators in each pool">${ranked.map(u => `<div class="srow ${u === cur && !over ? 'now' : ''}">
     <img class="avatar" alt="" src="${esc(avatars[u] || avatarData(names[u] || 'P'))}"><span class="sname">${esc(nm(u))}</span>
-    <span class="scount">${GATOR_ICON}<b>${st.players[u].gators}</b></span>${st.players[u].gators === fewest && !over ? '<span class="tag">Closest to winning</span>' : ''}</div>`).join('')}${!over && canWrite && st.host === myId ? '<button class="btn ghost endgame" id="endgame" title="End this game for everyone and go back to the lobby">End game</button>' : ''}</div>`;
+    <span class="scount">${GATOR_ICON}<b>${totalG(st.players[u])}</b></span>${totalG(st.players[u]) === fewest && !over ? '<span class="tag">Closest to winning</span>' : ''}</div>`).join('')}${!over && canWrite && st.host === myId ? '<button class="btn ghost endgame" id="endgame" title="End this game for everyone and go back to the lobby">End game</button>' : ''}</div>`;
   // One-screen layout: scoreboard on top, table on the left, log on the right, your hand along the bottom.
   document.body.classList.add('ingame');
   $('main').innerHTML = `<div class="game ${!panels.chat && !panels.log ? 'side-min' : ''}"><div class="g-top">${over ? `<div class="overbar"><span class="winner">${esc(nm(st.winner))} ${st.winner === myId ? 'win' : 'wins'}!</span>${canWrite ? '<button class="btn gold" id="again">Return to lobby</button>' : ''}<button class="btn ghost" id="vshow">Show results</button></div>` : ''}
@@ -2818,7 +2841,7 @@ function renderModal(st, ov) {
   }
   if (ms.type === 'player') {
     const ts = playerTargets(myId, slug, ms.args);
-    const m = sheet(ov, `<h2>${esc(NAME(slug))}: choose a player</h2><div class="options">${ts.map(u => `<button class="btn" data-t="${esc(u)}">${esc(nm(u))} · ${L.players[u].gators} gators · ${L.players[u].coins} coins</button>`).join('')}</div><div class="actions"><button class="btn ghost" id="close">Cancel</button></div>`);
+    const m = sheet(ov, `<h2>${esc(NAME(slug))}: choose a player</h2><div class="options">${ts.map(u => `<button class="btn" data-t="${esc(u)}">${esc(nm(u))} · ${totalG(L.players[u])} gators · ${L.players[u].coins} coins</button>`).join('')}</div><div class="actions"><button class="btn ghost" id="close">Cancel</button></div>`);
     m.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const a = Object.assign({}, ms.args || {}, { target: b.dataset.t }); modalState = null; playCard(slug, a); });
     m.querySelector('#close').onclick = closeModal; return;
   }

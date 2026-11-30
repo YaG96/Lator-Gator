@@ -194,7 +194,7 @@ a{color:var(--green); font-weight:700}
 <h2>Forced removal</h2>
 <p>Saving up has a limit. If you have <b>8 or more coins</b> at the very start of your turn (before you draw or collect), you <b>must</b> pay the removal service to remove a gator first. Then take your turn as normal.</p>
 <p><b>Nothing can stop a forced removal.</b> It goes through even if your pool is under <b>Lockdown</b>, and cards like <b>Denied</b> and <b>Nope</b> can't block it.</p>
-<p>A forced removal costs <span class="coins">5 coins</span>, or <span class="coins">7 coins</span> if <b>Bad Customer</b> is on your field. Cards that help with removal don't apply: <b>Animal Control Badge</b> doesn't lower it, and <b>Money Back</b> doesn't give a coin back.</p>
+<p>A forced removal always costs <span class="coins">7 coins</span>, Bad Customer or not. Cards that help with removal don't apply: <b>Animal Control Badge</b> doesn't lower it, and <b>Money Back</b> doesn't give a coin back.</p>
 <p>That counts as your one paid removal, so you can't pay to remove another gator this turn. You can still remove more with cards.</p>
 </div>
 </div>
@@ -231,9 +231,9 @@ a{color:var(--green); font-weight:700}
 <thead><tr><th>Card</th><th>Effect</th><th>Price</th></tr></thead>
 <tbody>
 <tr><td>Coupon</td><td>Assist card, used once</td><td class="price">3 coins</td></tr>
-<tr><td>Animal Control Badge</td><td>Field card on your field, every time you pay (not forced removals)</td><td class="price">3 coins</td></tr>
+<tr><td>Animal Control Badge</td><td>Field card on your field, every time you pay (not forced removals). With Bad Customer, whichever was placed last wins</td><td class="price">3 coins</td></tr>
 <tr><td>Money Back</td><td>Field card on your field: get 1 coin back each time you pay (not forced removals)</td><td class="price">−1 back</td></tr>
-<tr><td>Bad Customer</td><td>Field card an opponent puts on your field, forced removals included</td><td class="price">7 coins</td></tr>
+<tr><td>Bad Customer</td><td>Field card an opponent puts on your field. If you also have Animal Control Badge, whichever of the two was placed last wins</td><td class="price">7 coins</td></tr>
 <tr><td>Denied</td><td>Assist card: cancels someone's paid removal and they lose 3 coins (can't stop a forced removal)</td><td class="price">−3, no removal</td></tr>
 <tr><td>Lockdown</td><td>Field card on an opponent's field: no gators can be removed, except by forced removal</td><td class="price">blocked</td></tr>
 </tbody>
@@ -246,10 +246,10 @@ a{color:var(--green); font-weight:700}
 <h2>Example turn</h2>
 <p>Sam starts the turn with <span class="coins">9 coins</span> and 3 gators.</p>
 <ol>
-<li><b>Coin check:</b> 9 is 8 or more, so Sam must pay. Sam pays <span class="coins">5</span> and removes a gator. (4 coins, 2 gators)</li>
-<li><b>Draw and collect:</b> Sam draws a card and takes a coin. (5 coins)</li>
+<li><b>Coin check:</b> 9 is 8 or more, so Sam must pay. Sam pays <span class="coins">7</span> and removes a gator. (2 coins, 2 gators)</li>
+<li><b>Draw and collect:</b> Sam draws a card and takes a coin. (3 coins)</li>
 <li><b>Action 1:</b> Sam plays <b>Animal Control</b> and removes another gator. (1 gator left)</li>
-<li><b>Action 2:</b> Sam has 5 coins, but already paid this turn, so can't pay again. Sam collects a coin instead. (6 coins)</li>
+<li><b>Action 2:</b> Sam already paid this turn (the forced removal counts), so can't pay again. Sam collects a coin instead. (4 coins)</li>
 <li><b>End:</b> Sam didn't draw a Disaster, so the turn ends. One gator to go!</li>
 </ol>
 </div>
@@ -262,7 +262,8 @@ a{color:var(--green); font-weight:700}
 <details><summary>Does paying for removal use an action?</summary><p>No, paying is free. Only playing cards and collecting a coin use actions. If you pay using a Coupon, the Coupon is your 1 action.</p></details>
 <details><summary>Can Nope stop a Disaster?</summary><p>No. Nope cancels field, plus/minus and assist cards. Use Negate Disaster against disasters.</p></details>
 <details><summary>Can a gator get past my Tall Fence?</summary><p>A Gatorbot can: it ignores fences, Kiddie Pool and other entry limits.</p></details>
-<details><summary>When does Forced removal happen?</summary><p>At the very start of your turn, before you draw a card or collect your coin, if you have 8 or more coins. Nothing can stop it, not even Lockdown. It costs 5 coins, or 7 if you have Bad Customer on your field. Animal Control Badge and Money Back don't apply to it.</p></details>
+<details><summary>How do I get rid of a Gatorbot?</summary><p>A Gatorbot sits on your field and counts as a gator in your pool, so you can't win while you have one. Paying the removal service won't remove it, and neither will gator-removal cards like Animal Control or BOOM!. Only field cards get rid of it: <b>Remove a Field</b>, <b>Field Steal</b>, <b>Swap a Field</b> or <b>Field Transfer</b>.</p></details>
+<details><summary>When does Forced removal happen?</summary><p>At the very start of your turn, before you draw a card or collect your coin, if you have 8 or more coins. Nothing can stop it, not even Lockdown. It always costs 7 coins. Animal Control Badge and Money Back don't apply to it.</p></details>
 <details><summary>How many cards can I hold?</summary><p>Up to 7 at the end of your turn. If you have more, discard until you're down to 7. During your turn you can go over.</p></details>
 <details><summary>What happens when the deck runs out?</summary><p>Shuffle the discard pile and use it as the new deck.</p></details>
 <details><summary>Who goes first?</summary><p>Anyone. Pick a player, then go around the table.</p></details>
@@ -275,7 +276,7 @@ a{color:var(--green); font-weight:700}
 <li><b>Win:</b> clear every gator from your pool.</li>
 <li><b>Players:</b> 2–5, anyone goes first.</li>
 <li><b>Start:</b> 5 cards, 4 gators, 3 coins.</li>
-<li><b>8+ coins at turn start:</b> forced paid removal. Nothing stops it.</li>
+<li><b>8+ coins at turn start:</b> forced paid removal, 7 coins. Nothing stops it.</li>
 <li><b>Each turn:</b> draw 1, collect 1 coin.</li>
 <li><b>2 actions:</b> play a card or take 1 coin.</li>
 <li><b>Pay 5 coins:</b> remove 1 gator, once per turn, no action.</li>
