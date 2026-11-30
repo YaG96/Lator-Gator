@@ -146,7 +146,7 @@ a{color:var(--green); font-weight:700}
 <p class="lede">On your turn, follow these steps in order.</p>
 <ol class="turn">
 <li class="check"><div><span class="when">Before anything else</span><h3>Check your coins</h3><p>Got <b>8 or more coins</b>? You must pay to remove a gator right now (see <a href="#forced">Forced removal</a>).</p></div></li>
-<li><div><span class="when">Start of turn</span><h3>Draw 1 card and collect 1 coin</h3><p>With <b>Investments</b> on your field, collect 2 coins instead.</p></div></li>
+<li><div><span class="when">Start of turn</span><h3>Draw 1 card and collect 1 coin</h3><p><b>No cards in your hand?</b> Draw 4 instead of 1. With <b>Investments</b> on your field, collect 2 coins instead of 1.</p></div></li>
 <li><div><span class="when">Main part</span><h3>Take up to 2 actions</h3><p>Play cards, collect coins, and remove gators. See <a href="#actions">Actions</a> below.</p></div></li>
 <li><div><span class="when">End of turn</span><h3>Wrap up</h3><p><b>Drew a Disaster at the start of your turn?</b> Draw 1 more card. (A Disaster drawn by an Assist card like Draw 2 doesn't count.)</p><p><b>More than 7 cards in your hand?</b> Discard until you have 7.</p></div></li>
 </ol>
@@ -181,7 +181,7 @@ a{color:var(--green); font-weight:700}
 <ul>
 <li>Pay <span class="coins">5 coins</span> to remove 1 gator.</li>
 <li>Only <b>once per turn</b>.</li>
-<li>Paying with a <b>Coupon</b> counts as 1 action in total (the Coupon is the action).</li>
+<li>A <b>Coupon</b> is different: it's a card, so it uses 1 action and costs exactly <span class="coins">3 coins</span>. It doesn't count as your paid removal, so you can still pay the service in the same turn.</li>
 </ul>
 </div>
 </div>
@@ -230,11 +230,11 @@ a{color:var(--green); font-weight:700}
 <table class="costs">
 <thead><tr><th>Card</th><th>Effect</th><th>Price</th></tr></thead>
 <tbody>
-<tr><td>Coupon</td><td>Assist card, used once</td><td class="price">3 coins</td></tr>
+<tr><td>Coupon</td><td>Assist card (1 action): always exactly 3 coins, whatever is on your field. It's a card removal, not your paid removal. Denied can still stop it</td><td class="price">3 coins</td></tr>
 <tr><td>Animal Control Badge</td><td>Field card on your field, every time you pay (not forced removals). With Bad Customer, whichever was placed last wins</td><td class="price">3 coins</td></tr>
 <tr><td>Money Back</td><td>Field card on your field: get 1 coin back each time you pay (not forced removals)</td><td class="price">−1 back</td></tr>
 <tr><td>Bad Customer</td><td>Field card an opponent puts on your field. If you also have Animal Control Badge, whichever of the two was placed last wins</td><td class="price">7 coins</td></tr>
-<tr><td>Denied</td><td>Assist card: cancels someone's paid removal and they lose 3 coins (can't stop a forced removal)</td><td class="price">−3, no removal</td></tr>
+<tr><td>Denied</td><td>Assist card: cancels someone's paid removal or Coupon and they lose 3 coins (can't stop a forced removal)</td><td class="price">−3, no removal</td></tr>
 <tr><td>Lockdown</td><td>Field card on an opponent's field: no gators can be removed, except by forced removal</td><td class="price">blocked</td></tr>
 </tbody>
 </table>
@@ -259,10 +259,11 @@ a{color:var(--green); font-weight:700}
 <h2>Quick questions</h2>
 <div class="faq">
 <details><summary>Can I remove more than one gator in a turn?</summary><p>Yes. Pay for one (once per turn) and remove as many more as you have cards and actions for.</p></details>
-<details><summary>Does paying for removal use an action?</summary><p>No, paying is free. Only playing cards and collecting a coin use actions. If you pay using a Coupon, the Coupon is your 1 action.</p></details>
+<details><summary>Does paying for removal use an action?</summary><p>No, paying is free. Only playing cards and collecting a coin use actions. A Coupon is a card, so it uses 1 action (plus 3 coins), and it doesn't use up your once-per-turn paid removal.</p></details>
 <details><summary>Can Nope stop a Disaster?</summary><p>No. Nope cancels field, plus/minus and assist cards. Use Negate Disaster against disasters.</p></details>
 <details><summary>Can a gator get past my Tall Fence?</summary><p>A Gatorbot can: it ignores fences, Kiddie Pool and other entry limits.</p></details>
-<details><summary>How do I get rid of a Gatorbot?</summary><p>A Gatorbot sits on your field and counts as a gator in your pool, so you can't win while you have one. Paying the removal service won't remove it, and neither will gator-removal cards like Animal Control or BOOM!. Only field cards get rid of it: <b>Remove a Field</b>, <b>Field Steal</b>, <b>Swap a Field</b> or <b>Field Transfer</b>.</p></details>
+<details><summary>How do I get rid of a Gatorbot?</summary><p>A Gatorbot sits on your field and counts as a gator in your pool, so you can't win while you have one. Paying the removal service won't remove it, and neither will gator-removal cards like Animal Control or BOOM!. Only field cards get rid of it: <b>Remove a Field</b>, <b>Field Steal</b>, <b>Swap a Field</b>, <b>Field Transfer</b>, or an <b>Electric Fence</b> landing on your field.</p></details>
+<details><summary>What does Electric Fence do to other field cards?</summary><p>Whenever an Electric Fence lands on a field, whether it's played, swapped in, stolen or moved there with Field Transfer, every other field card on that field is destroyed and goes to the discard pile. That includes cards opponents put there, like Lockdown, Bad Customer and Gatorbot. After that, the player with the fence can't have other field cards.</p></details>
 <details><summary>When does Forced removal happen?</summary><p>At the very start of your turn, before you draw a card or collect your coin, if you have 8 or more coins. Nothing can stop it, not even Lockdown. It always costs 7 coins. Animal Control Badge and Money Back don't apply to it.</p></details>
 <details><summary>How many cards can I hold?</summary><p>Up to 7 at the end of your turn. If you have more, discard until you're down to 7. During your turn you can go over.</p></details>
 <details><summary>What happens when the deck runs out?</summary><p>Shuffle the discard pile and use it as the new deck.</p></details>
@@ -277,7 +278,7 @@ a{color:var(--green); font-weight:700}
 <li><b>Players:</b> 2–5, anyone goes first.</li>
 <li><b>Start:</b> 5 cards, 4 gators, 3 coins.</li>
 <li><b>8+ coins at turn start:</b> forced paid removal, 7 coins. Nothing stops it.</li>
-<li><b>Each turn:</b> draw 1, collect 1 coin.</li>
+<li><b>Each turn:</b> draw 1 (4 if your hand is empty), collect 1 coin.</li>
 <li><b>2 actions:</b> play a card or take 1 coin.</li>
 <li><b>Pay 5 coins:</b> remove 1 gator, once per turn, no action.</li>
 <li><b>Disaster in your start-of-turn draw?</b> Draw 1 extra at end of turn (not from Assist draws).</li>
